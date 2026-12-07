@@ -1,0 +1,6 @@
+{
+  "name": "Kuis PKN & PAI SLB B-C Putera Bangsa",
+  "description": "Web kuis interaktif PKN dan PAI (35 Pilihan Ganda dan 5 Isian Singkat) ramah visual untuk siswa SLB B-C Putera Bangsa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

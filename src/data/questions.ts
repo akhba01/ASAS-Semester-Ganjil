@@ -1,0 +1,1305 @@
+import { INDONESIA_ESSAY_QUESTIONS, INDONESIA_MC_QUESTIONS } from './indonesiaQuestions';
+import { MATEMATIKA_ESSAY_QUESTIONS, MATEMATIKA_MC_QUESTIONS } from './matematikaQuestions';
+
+export type SubjectId = 'pkn' | 'pai' | 'matematika' | 'indonesia';
+
+export type VisualKey =
+  // PAI visuals
+  | 'kabah'
+  | 'haji'
+  | 'wudhu'
+  | 'sholat'
+  | 'doa'
+  | 'mengaji'
+  | 'masjid'
+  | 'songkok'
+  | 'sajadah'
+  | 'mukena'
+  | 'quran'
+  // PKN main & preset visuals
+  | 'gereja'
+  | 'pura'
+  | 'vihara'
+  | 'suku_jawa'
+  | 'suku_papua'
+  | 'suku_bali'
+  | 'suku_sunda'
+  | 'hidup_rukun'
+  | 'petani'
+  | 'guru'
+  | 'nelayan'
+  | 'rendang_padang'
+  | 'gudeg_jogja'
+  | 'upacara_bendera'
+  | 'olahraga_pagi'
+  | 'hutan_banjir'
+  | 'pulau_jawa'
+  | 'lampu_merah'
+  | 'lampu_hijau'
+  | 'helm_berkendara'
+  | 'berdoa_mulai'
+  | 'tolong_teman'
+  // PKN visual option cards (Q21-Q30)
+  | 'opt_tanam_pohon'
+  | 'opt_buang_sampah'
+  | 'opt_tebang_pohon'
+  | 'opt_makan_ayam'
+  | 'opt_sayang_kucing'
+  | 'opt_lempar_burung'
+  | 'opt_tarik_ekor'
+  | 'opt_tendang_hewan'
+  | 'opt_musyawarah'
+  | 'opt_main_sendiri'
+  | 'opt_tidur_kelas'
+  | 'opt_bertengkar'
+  | 'opt_sumpah_pemuda'
+  | 'opt_main_game'
+  | 'opt_belanja_pasar'
+  | 'opt_berenang'
+  | 'opt_rukun_kelas'
+  | 'opt_rebut_buku'
+  | 'opt_ejek_teman'
+  | 'opt_coret_meja'
+  | 'opt_bantu_ibu'
+  | 'opt_berbagi_makan'
+  | 'opt_ganggui_ibadah'
+  | 'opt_sikap_siap'
+  | 'opt_ngobrol_upacara'
+  | 'opt_jongkok_upacara'
+  | 'opt_lari_upacara'
+  // Universal question illustrations
+  | 'suku_indonesia'
+  | 'natal_pohon'
+  | 'buang_sampah_tegur'
+  | 'belasungkawa'
+  | 'kerja_bakti'
+  | 'tenang_ibadah'
+  | 'hati_hati_jalan'
+  | 'rukun_islam_lima'
+  | 'adzan_masjid'
+  | 'doa_makan'
+  | 'ramadhan_hilal'
+  | 'alam_ciptaan'
+  | 'berkata_jujur'
+  | 'waktu_sholat'
+  | 'ucap_salam'
+  | 'salam_assalamualaikum'
+  | 'hormat_orangtua'
+  | 'cahaya_nabi'
+  // Matematika visuals & option cards
+  | 'mtk_8_pensil'
+  | 'mtk_6_motor'
+  | 'mtk_4_ember'
+  | 'mtk_5_batu'
+  | 'mtk_6_bunga'
+  | 'mtk_tambah_2_1'
+  | 'mtk_tambah_3_2'
+  | 'mtk_uang_3000'
+  | 'mtk_uang_4000'
+  | 'mtk_uang_6000'
+  | 'mtk_uang_7000'
+  | 'mtk_uang_1400'
+  | 'mtk_uang_2500'
+  | 'mtk_timbangan_berat'
+  | 'mtk_timbangan_orang'
+  | 'mtk_berat_telur_1kg'
+  | 'mtk_penggaris'
+  | 'mtk_termometer'
+  | 'mtk_panjang_12cm'
+  | 'mtk_kecepatan_80'
+  | 'mtk_lama_belajar_2jam'
+  | 'mtk_jam_dinding'
+  | 'mtk_jam_1'
+  | 'mtk_jam_2'
+  | 'mtk_jam_3'
+  | 'mtk_jam_5'
+  | 'mtk_jam_0600'
+  | 'mtk_jam_7'
+  | 'mtk_jam_0730'
+  | 'mtk_jam_8'
+  | 'mtk_jam_9'
+  | 'mtk_bangun_persegi_panjang'
+  | 'mtk_bangun_segitiga'
+  | 'mtk_bangun_lingkaran'
+  | 'mtk_uang_2000_card'
+  | 'mtk_uang_5000_card'
+  | 'mtk_uang_10000_card'
+  | 'mtk_kurang_5_3'
+  | 'mtk_kurang_4_1'
+  | 'mtk_banding_kue_apel'
+  | 'mtk_banding_pensil_penghapus'
+  | 'mtk_urutan_bilangan_5'
+  | 'mtk_isian_kurang_5_2'
+  | 'mtk_isian_kurang_6_2'
+  | 'mtk_isian_kurang_4_2'
+  | 'mtk_isian_kurang_7_3'
+  | 'mtk_isian_tambah_4_3'
+  // Bahasa Indonesia visuals & option cards
+  | 'bi_mata'
+  | 'bi_kaki'
+  | 'bi_mulut'
+  | 'bi_hidung'
+  | 'bi_telinga_radio'
+  | 'bi_gambar_bapak'
+  | 'bi_gambar_ibu'
+  | 'bi_gambar_kakek'
+  | 'bi_ayah_koran'
+  | 'bi_ibu_menyapu'
+  | 'bi_anak_tidur'
+  | 'bi_sapa_guru_pagi'
+  | 'bi_menyapu_halaman'
+  | 'bi_lap_kaca'
+  | 'bi_selang_air'
+  | 'bi_kabel'
+  | 'bi_tali'
+  | 'bi_siram_tanaman'
+  | 'bi_bermain_luang'
+  | 'bi_makan_sehat'
+  | 'bi_cuci_piring'
+  | 'bi_masker'
+  | 'bi_sabun'
+  | 'bi_handuk'
+  | 'bi_sampo'
+  | 'bi_pakai_baju'
+  | 'bi_cuci_tangan'
+  | 'bi_ayam_2kaki'
+  | 'bi_warna_kuning'
+  | 'bi_warna_biru'
+  | 'bi_warna_coklat'
+  | 'bi_daun_hijau'
+  | 'bi_ikan_air'
+  | 'bi_apel'
+  | 'bi_jeruk'
+  | 'bi_semangka'
+  | 'bi_bawang'
+  | 'bi_cabai'
+  | 'bi_rani_menari'
+  | 'bi_senam'
+  | 'bi_radio_tari'
+  | 'bi_membaca_buku'
+  | 'bi_tebalkan_buku'
+  | 'bi_jiplak_mata'
+  | 'bi_apotek_obat'
+  | 'bi_rini_sakit';
+
+export interface VisualPresetOption {
+  label: string;
+  visual: VisualKey;
+  suggestedCorrect: number;
+}
+
+export interface MCQuestion {
+  id: string;
+  no: number;
+  question: string;
+  options: string[];
+  optionVisuals?: VisualKey[];
+  correct: number;
+  visual?: VisualKey;
+  arabic?: string;
+  arabicCaption?: string;
+  needsTeacherVerification?: boolean;
+  visualPresets?: VisualPresetOption[];
+  topic: string;
+}
+
+export interface EssayQuestion {
+  id: string;
+  no: number;
+  question: string;
+  keywords: string[];
+  ideal: string;
+  visual?: VisualKey;
+  topic: string;
+}
+
+export interface TeacherOverride {
+  arabic?: string;
+  arabicCaption?: string;
+  visual?: VisualKey;
+  correct?: number;
+  customImageDataUrl?: string;
+}
+
+export type TeacherOverridesMap = Record<string, TeacherOverride>;
+
+export interface SubjectExamConfig {
+  id: SubjectId;
+  shortLabel: string;
+  subjectName: string;
+  schedule?: string;
+  examTime: string;
+  mcQuestions: MCQuestion[];
+  essayQuestions: EssayQuestion[];
+  description: string;
+}
+
+export const SCHOOL_INFO = {
+  foundation: 'Yayasan Putera Bangsa',
+  schoolName: 'Sekolah Luar Biasa B-C "Putera Bangsa"',
+  address: 'Jl. Hasannudin No. 111, Telp. (0351) 369864 · Desa Pagotan, Kec. Geger, Kab. Madiun',
+  examTitle: 'Penilaian Sumatif Akhir Semester Ganjil',
+  academicYear: 'Tahun Pelajaran 2026/2027',
+};
+
+export const GENERATED_IMAGES: Partial<Record<VisualKey, { src: string; alt: string; caption: string }>> = {
+  // PAI
+  kabah: {
+    src: '/src/assets/images/quiz_kabah_makkah_1796589952913.jpg',
+    alt: "Ilustrasi Ka'bah di Masjidil Haram Makkah",
+    caption: "Ka'bah — kiblat umat Islam di Masjidil Haram, Makkah",
+  },
+  haji: {
+    src: '/src/assets/images/quiz_ibadah_haji_1796589947340.jpg',
+    alt: 'Ilustrasi jamaah melaksanakan ibadah haji dengan pakaian ihram',
+    caption: 'Ibadah naik haji (Rukun Islam ke-5) di kota Makkah',
+  },
+  wudhu: {
+    src: '/src/assets/images/quiz_berwudhu_1796589947416.jpg',
+    alt: 'Ilustrasi seorang anak sedang berwudhu dengan air mengalir',
+    caption: 'Berwudhu dengan air bersih untuk bersuci sebelum sholat',
+  },
+  sholat: {
+    src: '/src/assets/images/quiz_sholat_1796589949890.jpg',
+    alt: 'Ilustrasi seorang anak berdiri khusyuk melaksanakan sholat di atas sajadah',
+    caption: 'Melaksanakan ibadah sholat di atas sajadah',
+  },
+  doa: {
+    src: '/src/assets/images/quiz_berdoa_1796589949122.jpg',
+    alt: 'Ilustrasi anak duduk tenang mengangkat kedua tangan untuk berdoa',
+    caption: 'Berdoa dengan mengangkat kedua tangan',
+  },
+  mengaji: {
+    src: '/src/assets/images/quiz_mengaji_1796589947953.jpg',
+    alt: "Ilustrasi anak sedang membaca kitab suci Al-Qur'an di atas rehal",
+    caption: "Anak sedang mengaji membaca Al-Qur'an",
+  },
+  // PKN
+  gereja: {
+    src: '/src/assets/images/pkn_gereja_ibadah_1796590508414.jpg',
+    alt: 'Ilustrasi gedung Gereja dengan salib di menara dan taman rapi',
+    caption: 'Gereja — tempat ibadah umat Kristen',
+  },
+  suku_jawa: {
+    src: '/src/assets/images/pkn_suku_jawa_1796590507863.jpg',
+    alt: 'Ilustrasi anak mengenakan pakaian adat Jawa berupa blangkon, beskap, dan kebaya batik',
+    caption: 'Pakaian adat Suku Jawa (blangkon, beskap, dan kebaya batik)',
+  },
+  hidup_rukun: {
+    src: '/src/assets/images/pkn_hidup_rukun_1796590512317.jpg',
+    alt: 'Ilustrasi empat anak sekolah dari beragam latar belakang bergandengan tangan dengan gembira',
+    caption: 'Hidup rukun, saling menghormati, dan menyayangi sesama teman',
+  },
+  opt_rukun_kelas: {
+    src: '/src/assets/images/pkn_hidup_rukun_1796590512317.jpg',
+    alt: 'Siswa bergandengan tangan dan hidup rukun bersama di sekolah',
+    caption: 'Hidup rukun bersama teman',
+  },
+  petani: {
+    src: '/src/assets/images/pkn_profesi_petani_1796590507708.jpg',
+    alt: 'Ilustrasi petani memakai caping dan memegang cangkul di sawah hijau',
+    caption: 'Profesi Petani memakai caping dan cangkul di sawah',
+  },
+  rendang_padang: {
+    src: '/src/assets/images/pkn_rendang_padang_1796590508236.jpg',
+    alt: 'Ilustrasi hidangan Nasi Rendang dengan sambal hijau dan daun singkong',
+    caption: 'Nasi Rendang — makanan khas yang berasal dari Padang',
+  },
+  upacara_bendera: {
+    src: '/src/assets/images/pkn_upacara_bendera_1796590508449.jpg',
+    alt: 'Ilustrasi siswa berbaris rapi mengikuti upacara bendera hari Senin di halaman sekolah',
+    caption: 'Upacara bendera rutin setiap hari Senin di sekolah',
+  },
+};
+
+export const PKN_MC_QUESTIONS: MCQuestion[] = [
+  {
+    id: 'pkn-mc-1',
+    no: 1,
+    question: 'Dalam berteman kita harus saling ....',
+    options: ['Menghormati', 'Menyakiti', 'Memusuhi', 'Memarahi'],
+    correct: 0,
+    visual: 'hidup_rukun',
+    topic: 'Kerukunan',
+  },
+  {
+    id: 'pkn-mc-2',
+    no: 2,
+    question: 'Bila kita bertemu dengan orang yang berbeda agama, maka sikap kita .....',
+    options: ['Cuek', 'Menyakiti', 'Membenci', 'Menyayangi'],
+    correct: 3,
+    visual: 'ucap_salam',
+    topic: 'Toleransi Beragama',
+  },
+  {
+    id: 'pkn-mc-3',
+    no: 3,
+    question: 'Sikap kita bila bertemu dengan orang yang berbeda suku adalah ....',
+    options: ['Membenci', 'Menghargai', 'Menghindar', 'Menyakiti'],
+    correct: 1,
+    visual: 'suku_indonesia',
+    topic: 'Keberagaman Suku',
+  },
+  {
+    id: 'pkn-mc-4',
+    no: 4,
+    question: 'Sebelum melaksanakan berbagai kegiatan, maka kita wajib untuk ....',
+    options: ['Berdoa', 'Bercanda', 'Biasa saja', 'Langsung melakukan'],
+    correct: 0,
+    visual: 'doa',
+    topic: 'Pancasila Sila ke-1',
+  },
+  {
+    id: 'pkn-mc-5',
+    no: 5,
+    question: 'Bila kita melihat teman terjatuh, maka sikap kita ....',
+    options: ['Memarahi', 'Menertawakan', 'Menolong', 'Membiarkan saja'],
+    correct: 2,
+    visual: 'tolong_teman',
+    topic: 'Tolong-menolong',
+  },
+  {
+    id: 'pkn-mc-6',
+    no: 6,
+    question: 'Gambar berikut tempat ibadah umat ....',
+    options: ['Islam', 'Muslim', 'Kristen', 'Hindu'],
+    correct: 2,
+    visual: 'gereja',
+    needsTeacherVerification: true,
+    visualPresets: [
+      { label: 'Gereja (Kristen)', visual: 'gereja', suggestedCorrect: 2 },
+      { label: 'Masjid (Islam)', visual: 'masjid', suggestedCorrect: 0 },
+      { label: 'Pura (Hindu)', visual: 'pura', suggestedCorrect: 3 },
+    ],
+    topic: 'Tempat Ibadah',
+  },
+  {
+    id: 'pkn-mc-7',
+    no: 7,
+    question: 'Hari raya Natal dirayakan oleh umat agama ....',
+    options: ['Budha', 'Islam', 'Kristen', 'Hindu'],
+    correct: 2,
+    visual: 'natal_pohon',
+    topic: 'Hari Besar Agama',
+  },
+  {
+    id: 'pkn-mc-8',
+    no: 8,
+    question: 'Gambar berikut adalah suku dari ....',
+    options: ['Sunda', 'Jawa', 'Bali', 'Papua'],
+    correct: 1,
+    visual: 'suku_jawa',
+    needsTeacherVerification: true,
+    visualPresets: [
+      { label: 'Adat Jawa', visual: 'suku_jawa', suggestedCorrect: 1 },
+      { label: 'Adat Sunda', visual: 'suku_sunda', suggestedCorrect: 0 },
+      { label: 'Adat Bali', visual: 'suku_bali', suggestedCorrect: 2 },
+      { label: 'Adat Papua', visual: 'suku_papua', suggestedCorrect: 3 },
+    ],
+    topic: 'Keberagaman Suku',
+  },
+  {
+    id: 'pkn-mc-9',
+    no: 9,
+    question: 'Gambar berikut menunjukkan hidup ....',
+    options: ['rukun', 'susah', 'bersama', 'bermusuhan'],
+    correct: 0,
+    visual: 'hidup_rukun',
+    needsTeacherVerification: true,
+    topic: 'Hidup Rukun',
+  },
+  {
+    id: 'pkn-mc-10',
+    no: 10,
+    question: 'Olahraga sebaiknya dilakukan setiap ....',
+    options: ['pagi hari', 'sore hari', 'siang hari', 'malam hari'],
+    correct: 0,
+    visual: 'olahraga_pagi',
+    topic: 'Kesehatan & Kebiasaan Baik',
+  },
+  {
+    id: 'pkn-mc-11',
+    no: 11,
+    question: 'Berikut ini yang merupakan perbuatan baik ketika berteman yaitu .....',
+    options: ['Memukul', 'Memaki', 'Mendorong', 'Menolong'],
+    correct: 3,
+    visual: 'tolong_teman',
+    topic: 'Kerukunan',
+  },
+  {
+    id: 'pkn-mc-12',
+    no: 12,
+    question: 'Sikapmu jika ada orang membuang sampah sembarangan .....',
+    options: ['Menegur', 'Memarahi', 'Membiarkan saja', 'Pura-pura tidak tahu'],
+    correct: 0,
+    visual: 'buang_sampah_tegur',
+    topic: 'Cinta Lingkungan',
+  },
+  {
+    id: 'pkn-mc-13',
+    no: 13,
+    question: 'Bagaimana sikapmu bila ada tetangga yang meninggal dunia?',
+    options: ['Turut berduka', 'Bahagia', 'Tertawa', 'Senang'],
+    correct: 0,
+    visual: 'belasungkawa',
+    topic: 'Hidup Bermasyarakat',
+  },
+  {
+    id: 'pkn-mc-14',
+    no: 14,
+    question: 'Bagaimana sikapmu jika ada kegiatan kerja bakti di lingkunganmu?',
+    options: ['Pergi', 'Melihatnya saja', 'Turut membantu', 'Pura-pura tidak tahu'],
+    correct: 2,
+    visual: 'kerja_bakti',
+    topic: 'Gotong Royong',
+  },
+  {
+    id: 'pkn-mc-15',
+    no: 15,
+    question: 'Berikut ini yang merupakan perbuatan terpuji adalah ....',
+    options: ['Ikut gotong royong', 'Bermain-main', 'Tawuran', 'Menyakiti orang lain'],
+    correct: 0,
+    visual: 'kerja_bakti',
+    topic: 'Gotong Royong',
+  },
+  {
+    id: 'pkn-mc-16',
+    no: 16,
+    question: 'Bila ada orang sedang beribadah, maka sikap kita ....',
+    options: ['Tertawa kencang', 'Memutar musik keras', 'Menghormati', 'Mengganggu'],
+    correct: 2,
+    visual: 'tenang_ibadah',
+    topic: 'Toleransi Beragama',
+  },
+  {
+    id: 'pkn-mc-17',
+    no: 17,
+    question: 'Umat Islam beribadah di .....',
+    options: ['Gereja', 'Lapangan', 'Pura', 'Masjid'],
+    correct: 3,
+    visual: 'masjid',
+    topic: 'Tempat Ibadah',
+  },
+  {
+    id: 'pkn-mc-18',
+    no: 18,
+    question: 'Umat Kristen beribadah di ......',
+    options: ['Gereja', 'Pura', 'Mushola', 'Masjid'],
+    correct: 0,
+    visual: 'gereja',
+    topic: 'Tempat Ibadah',
+  },
+  {
+    id: 'pkn-mc-19',
+    no: 19,
+    question: 'Gambar berikut adalah profesi .....',
+    options: ['Petani', 'Nelayan', 'Guru', 'Pegawai'],
+    correct: 0,
+    visual: 'petani',
+    needsTeacherVerification: true,
+    visualPresets: [
+      { label: 'Petani', visual: 'petani', suggestedCorrect: 0 },
+      { label: 'Nelayan', visual: 'nelayan', suggestedCorrect: 1 },
+      { label: 'Guru', visual: 'guru', suggestedCorrect: 2 },
+    ],
+    topic: 'Keberagaman Profesi',
+  },
+  {
+    id: 'pkn-mc-20',
+    no: 20,
+    question: 'Makanan berikut berasal dari .....',
+    options: ['Yogyakarta', 'Padang', 'Surabaya', 'Jakarta'],
+    correct: 1,
+    visual: 'rendang_padang',
+    needsTeacherVerification: true,
+    visualPresets: [
+      { label: 'Nasi Rendang (Padang)', visual: 'rendang_padang', suggestedCorrect: 1 },
+      { label: 'Gudeg Kendil (Yogyakarta)', visual: 'gudeg_jogja', suggestedCorrect: 0 },
+    ],
+    topic: 'Kuliner Nusantara',
+  },
+  {
+    id: 'pkn-mc-21',
+    no: 21,
+    question: 'Contoh cinta lingkungan ditunjukkan pada gambar ....',
+    options: [
+      'Menanam & menyiram pohon',
+      'Menebang pohon sembarangan',
+      'Membuang sampah di sungai',
+      'Makan ayam goreng',
+    ],
+    optionVisuals: [
+      'opt_tanam_pohon',
+      'opt_tebang_pohon',
+      'opt_buang_sampah',
+      'opt_makan_ayam',
+    ],
+    correct: 0,
+    topic: 'Cinta Lingkungan',
+  },
+  {
+    id: 'pkn-mc-22',
+    no: 22,
+    question: 'Menyayangi hewan sekitar ditunjukkan pada gambar ….',
+    options: [
+      'Melempar batu ke burung',
+      'Memberi makan & menyayangi kucing',
+      'Menarik ekor kucing',
+      'Menendang hewan',
+    ],
+    optionVisuals: [
+      'opt_lempar_burung',
+      'opt_sayang_kucing',
+      'opt_tarik_ekor',
+      'opt_tendang_hewan',
+    ],
+    correct: 1,
+    topic: 'Menyayangi Makhluk Hidup',
+  },
+  {
+    id: 'pkn-mc-23',
+    no: 23,
+    question: 'Menjaga kelestarian alam dapat dilakukan dengan ….',
+    options: ['menebang pohon', 'mencabuti tanaman', 'membakar hutan', 'menanam pohon'],
+    correct: 3,
+    visual: 'opt_tanam_pohon',
+    topic: 'Cinta Lingkungan',
+  },
+  {
+    id: 'pkn-mc-24',
+    no: 24,
+    question: 'Kegiatan musyawarah ditunjukkan pada gambar ….',
+    options: [
+      'Berdiskusi bersama di meja',
+      'Bermain bola sendirian',
+      'Tidur di meja belajar',
+      'Bertengkar dengan teman',
+    ],
+    optionVisuals: [
+      'opt_musyawarah',
+      'opt_main_sendiri',
+      'opt_tidur_kelas',
+      'opt_bertengkar',
+    ],
+    correct: 0,
+    topic: 'Pancasila Sila ke-4',
+  },
+  {
+    id: 'pkn-mc-25',
+    no: 25,
+    question: 'Peringatan Sumpah Pemuda dapat ditunjukkan pada gambar ….',
+    options: [
+      'Bermain gim sendirian',
+      'Pemuda bersatu memegang Merah Putih',
+      'Berbelanja di pasar',
+      'Berenang di kolam',
+    ],
+    optionVisuals: [
+      'opt_main_game',
+      'opt_sumpah_pemuda',
+      'opt_belanja_pasar',
+      'opt_berenang',
+    ],
+    correct: 1,
+    topic: 'Persatuan Indonesia',
+  },
+  {
+    id: 'pkn-mc-26',
+    no: 26,
+    question: 'Gambar berikut yang menunjukkan kerukunan dalam kelas adalah ....',
+    options: [
+      'Hidup rukun & belajar bersama',
+      'Berebut buku di kelas',
+      'Mengejek teman sekelas',
+      'Mencoret-coret meja teman',
+    ],
+    optionVisuals: [
+      'opt_rukun_kelas',
+      'opt_rebut_buku',
+      'opt_ejek_teman',
+      'opt_coret_meja',
+    ],
+    correct: 0,
+    topic: 'Kerukunan di Sekolah',
+  },
+  {
+    id: 'pkn-mc-27',
+    no: 27,
+    question: 'Yang merupakan perbuatan tidak terpuji adalah ....',
+    options: [
+      'Membantu orang tua menyapu',
+      'Berbagi makanan dengan teman',
+      'Bertengkar & memukul teman',
+      'Menolong teman yang jatuh',
+    ],
+    optionVisuals: [
+      'opt_bantu_ibu',
+      'opt_berbagi_makan',
+      'opt_bertengkar',
+      'tolong_teman',
+    ],
+    correct: 2,
+    topic: 'Akhlak & Perilaku',
+  },
+  {
+    id: 'pkn-mc-28',
+    no: 28,
+    question: 'Gambar yang menunjukkan umat Muslim sedang beribadah adalah ....',
+    options: [
+      'Gedung Gereja',
+      'Melaksanakan sholat di sajadah',
+      'Bangunan Pura',
+      'Bangunan Vihara',
+    ],
+    optionVisuals: ['gereja', 'sholat', 'pura', 'vihara'],
+    correct: 1,
+    topic: 'Keberagaman Agama',
+  },
+  {
+    id: 'pkn-mc-29',
+    no: 29,
+    question: 'Contoh kerukunan antarumat beragama adalah ....',
+    options: [
+      'Berteman rukun walau beda agama',
+      'Mengejek teman yang berbeda',
+      'Mengganggu orang beribadah',
+      'Bermusuhan dan bertengkar',
+    ],
+    optionVisuals: [
+      'hidup_rukun',
+      'opt_ejek_teman',
+      'opt_ganggui_ibadah',
+      'opt_bertengkar',
+    ],
+    correct: 0,
+    topic: 'Toleransi Beragama',
+  },
+  {
+    id: 'pkn-mc-30',
+    no: 30,
+    question: 'Posisi siap saat upacara bendera adalah ....',
+    options: [
+      'Berdiri tegak & sikap sempurna',
+      'Menoleh dan mengobrol saat baris',
+      'Duduk jongkok di lapangan',
+      'Berlari-lari saat upacara',
+    ],
+    optionVisuals: [
+      'opt_sikap_siap',
+      'opt_ngobrol_upacara',
+      'opt_jongkok_upacara',
+      'opt_lari_upacara',
+    ],
+    correct: 0,
+    topic: 'Kedisiplinan Upacara',
+  },
+  {
+    id: 'pkn-mc-31',
+    no: 31,
+    question: 'Sebelum berkendara kita wajib untuk ....',
+    options: ['Berdoa', 'Bermain', 'Begadang', 'Bercanda'],
+    correct: 0,
+    visual: 'doa',
+    topic: 'Tertib Lalu Lintas',
+  },
+  {
+    id: 'pkn-mc-32',
+    no: 32,
+    question: 'Saat lampu lalu lintas berwarna merah kita harus ....',
+    options: ['Jalan', 'Berhenti', 'Tambah kecepatan', 'Hiraukan saja'],
+    correct: 1,
+    visual: 'lampu_merah',
+    topic: 'Tertib Lalu Lintas',
+  },
+  {
+    id: 'pkn-mc-33',
+    no: 33,
+    question: 'Saat lampu lalu lintas berwarna hijau kita harus ....',
+    options: ['Tidak peduli', 'Biarkan saja', 'Berhenti', 'Jalan'],
+    correct: 3,
+    visual: 'lampu_hijau',
+    topic: 'Tertib Lalu Lintas',
+  },
+  {
+    id: 'pkn-mc-34',
+    no: 34,
+    question: 'Berikut ini yang merupakan kelengkapan berkendara yaitu ....',
+    options: ['Helm', 'Bola', 'Piring', 'Topi'],
+    correct: 0,
+    visual: 'helm_berkendara',
+    topic: 'Tertib Lalu Lintas',
+  },
+  {
+    id: 'pkn-mc-35',
+    no: 35,
+    question: 'Bila kita tidak berhati-hati dalam berkendara dapat mengakibatkan ....',
+    options: ['Kecelakaan', 'Baik-baik saja', 'Cepat sampai tujuan', 'Semua benar'],
+    correct: 0,
+    visual: 'hati_hati_jalan',
+    topic: 'Tertib Lalu Lintas',
+  },
+];
+
+export const PKN_ESSAY_QUESTIONS: EssayQuestion[] = [
+  {
+    id: 'pkn-essay-1',
+    no: 1,
+    question: 'Setiap hari Senin kita mengadakan .....',
+    keywords: ['upacara', 'upacara bendera'],
+    ideal: 'Upacara bendera',
+    visual: 'upacara_bendera',
+    topic: 'Kedisiplinan Sekolah',
+  },
+  {
+    id: 'pkn-essay-2',
+    no: 2,
+    question: 'Kita berolahraga agar tubuh kita .....',
+    keywords: ['sehat', 'kuat', 'bugar'],
+    ideal: 'Sehat (sehat dan kuat)',
+    visual: 'olahraga_pagi',
+    topic: 'Kesehatan',
+  },
+  {
+    id: 'pkn-essay-3',
+    no: 3,
+    question: 'Menebang hutan sembarangan dapat menyebabkan ....',
+    keywords: ['banjir', 'longsor', 'tanah longsor', 'gundul', 'bencana'],
+    ideal: 'Banjir dan tanah longsor',
+    visual: 'hutan_banjir',
+    topic: 'Cinta Lingkungan',
+  },
+  {
+    id: 'pkn-essay-4',
+    no: 4,
+    question: 'Suku Jawa berada di pulau ….',
+    keywords: ['jawa'],
+    ideal: 'Pulau Jawa',
+    visual: 'pulau_jawa',
+    topic: 'Keberagaman Indonesia',
+  },
+  {
+    id: 'pkn-essay-5',
+    no: 5,
+    question: 'Sesama teman kita harus ....',
+    keywords: [
+      'rukun',
+      'menghormati',
+      'hormat',
+      'menyayangi',
+      'sayang',
+      'menolong',
+      'tolong',
+      'menghargai',
+      'hargai',
+      'baik',
+    ],
+    ideal: 'Saling menghormati / menyayangi / hidup rukun',
+    visual: 'hidup_rukun',
+    topic: 'Kerukunan',
+  },
+];
+
+export const PAI_MC_QUESTIONS: MCQuestion[] = [
+  {
+    id: 'mc-1',
+    no: 1,
+    question: 'Rukun Islam yang ke-2 adalah ….',
+    options: ['syahadat', 'puasa', 'sholat', 'ngaji'],
+    correct: 2,
+    visual: 'rukun_islam_lima',
+    topic: 'Rukun Islam',
+  },
+  {
+    id: 'mc-2',
+    no: 2,
+    question: 'Rukun Islam ke-5 adalah ….',
+    options: ['naik haji', 'naik pesawat', 'naik sepeda', 'naik mobil'],
+    correct: 0,
+    visual: 'haji',
+    topic: 'Rukun Islam',
+  },
+  {
+    id: 'mc-3',
+    no: 3,
+    question: 'Gambar di samping adalah gambar ….',
+    options: ['Ka’bah', 'menara', 'kotak', 'kardus'],
+    correct: 0,
+    visual: 'kabah',
+    topic: 'Ibadah Haji',
+  },
+  {
+    id: 'mc-4',
+    no: 4,
+    question: 'Gambar di atas adalah gambar orang naik haji. Naik haji adalah rukun Islam ke….',
+    options: ['1', '2', '3', '5'],
+    correct: 3,
+    visual: 'haji',
+    topic: 'Rukun Islam',
+  },
+  {
+    id: 'mc-5',
+    no: 5,
+    question: 'Salah satu cara menghilangkan hadats kecil adalah dengan ….',
+    options: ['mandi', 'berwudhu', 'dibasuh air tiga kali', 'cuci muka dengan sabun'],
+    correct: 1,
+    visual: 'wudhu',
+    topic: 'Thaharah',
+  },
+  {
+    id: 'mc-6',
+    no: 6,
+    question: 'Jika temanmu ada yang jatuh, sebaiknya ….',
+    options: ['menertawakan', 'menghinanya', 'membiarkannya', 'segera memberi pertolongan'],
+    correct: 3,
+    visual: 'tolong_teman',
+    topic: 'Akhlak Terpuji',
+  },
+  {
+    id: 'mc-7',
+    no: 7,
+    question: 'Kalimat huruf hijaiyah di atas dibaca ….',
+    options: ['ka-la-ma', 'ka-dza-ba', 'ka-ra-ma', 'ka-ta-ma'],
+    correct: 0,
+    arabic: 'كَ لَ مَ',
+    arabicCaption: 'Perhatikan tiga huruf hijaiyah berharakat fathah di atas',
+    topic: 'Huruf Hijaiyah',
+  },
+  {
+    id: 'mc-8',
+    no: 8,
+    question: 'Gambar di samping adalah gambar orang ….',
+    options: ['berdoa', 'bernyanyi', 'menari', 'berpidato'],
+    correct: 0,
+    visual: 'doa',
+    topic: 'Adab & Doa',
+  },
+  {
+    id: 'mc-9',
+    no: 9,
+    question: 'Saat adzan terdengar, kita ....',
+    options: ['Diam dan mendengarkan', 'Berlari keluar', 'Menangis', 'Tertawa'],
+    correct: 0,
+    visual: 'adzan_masjid',
+    topic: 'Adab Ibadah',
+  },
+  {
+    id: 'mc-10',
+    no: 10,
+    question: 'Sebelum makan kita membaca ....',
+    options: ['Doa', 'Lagu', 'Cerita', 'Majalah'],
+    correct: 0,
+    visual: 'doa_makan',
+    topic: 'Adab Sehari-hari',
+  },
+  {
+    id: 'mc-11',
+    no: 11,
+    question: 'Bulan puasa umat Islam adalah bulan ....',
+    options: ['Ramadhan', 'Januari', 'Desember', 'Juli'],
+    correct: 0,
+    visual: 'ramadhan_hilal',
+    topic: 'Puasa Ramadhan',
+  },
+  {
+    id: 'mc-12',
+    no: 12,
+    question: 'Allah menciptakan ....',
+    options: ['Langit dan bumi', 'Mainan saja', 'Rumah saja', 'Laut saja'],
+    correct: 0,
+    visual: 'alam_ciptaan',
+    topic: 'Aqidah',
+  },
+  {
+    id: 'mc-13',
+    no: 13,
+    question: 'Anak yang baik suka berkata ......',
+    options: ['Kasar', 'Bohong', 'Dusta', 'Jujur'],
+    correct: 3,
+    visual: 'berkata_jujur',
+    topic: 'Akhlak Terpuji',
+  },
+  {
+    id: 'mc-14',
+    no: 14,
+    question: 'Shalat dilakukan sebanyak ..........',
+    options: ['5 waktu', '1 waktu', '10 waktu', '7 hari sekali'],
+    correct: 0,
+    visual: 'waktu_sholat',
+    topic: 'Ibadah Sholat',
+  },
+  {
+    id: 'mc-15',
+    no: 15,
+    question: 'Tempat ibadah umat Islam adalah ....',
+    options: ['Pasar', 'Masjid', 'Kebun', 'Gereja'],
+    correct: 1,
+    visual: 'masjid',
+    topic: 'Pengenalan Islam',
+  },
+  {
+    id: 'mc-16',
+    no: 16,
+    question: 'Saat berdoa kita mengangkat ......',
+    options: ['Kaki', 'Tangan', 'Buku', 'Wajah'],
+    correct: 1,
+    visual: 'doa',
+    topic: 'Adab & Doa',
+  },
+  {
+    id: 'mc-17',
+    no: 17,
+    question: 'Mengucapkan salam adalah .........',
+    options: ['Assalamu’alaikum', 'Selamat pagi', 'Sampai jumpa', 'Sampai nanti'],
+    correct: 0,
+    visual: 'salam_assalamualaikum',
+    topic: 'Adab Sehari-hari',
+  },
+  {
+    id: 'mc-18',
+    no: 18,
+    question: 'Orang tua harus kita ....',
+    options: ['Hormati', 'Lawan', 'Marahi', 'Hina'],
+    correct: 0,
+    visual: 'hormat_orangtua',
+    topic: 'Akhlak Terpuji',
+  },
+  {
+    id: 'mc-19',
+    no: 19,
+    question: 'Agama yang kita pelajari adalah ......',
+    options: ['Hindu', 'Kristen', 'Islam', 'Budha'],
+    correct: 2,
+    visual: 'masjid',
+    topic: 'Pengenalan Islam',
+  },
+  {
+    id: 'mc-20',
+    no: 20,
+    question: 'Tuhan umat manusia adalah .....',
+    options: ['Malaikat', 'Allah SWT', 'Matahari', 'Manusia'],
+    correct: 1,
+    visual: 'alam_ciptaan',
+    topic: 'Aqidah',
+  },
+  {
+    id: 'mc-21',
+    no: 21,
+    question: 'Kitab suci agama Islam adalah ........',
+    options: ['Buku cerita', 'Al-Qur’an', 'Majalah', 'Koran'],
+    correct: 1,
+    visual: 'quran',
+    topic: 'Kitab Suci',
+  },
+  {
+    id: 'mc-22',
+    no: 22,
+    question: 'Nabi terakhir adalah Nabi ......',
+    options: ['Adam AS', 'Ibrahim AS', 'Musa AS', 'Muhammad SAW'],
+    correct: 3,
+    visual: 'cahaya_nabi',
+    topic: 'Kisah Nabi',
+  },
+  {
+    id: 'mc-23',
+    no: 23,
+    question: 'Sebelum shalat kita harus .....',
+    options: ['Bermain', 'Wudhu', 'Cuci tangan', 'Tidur'],
+    correct: 1,
+    visual: 'wudhu',
+    topic: 'Thaharah',
+  },
+  {
+    id: 'mc-24',
+    no: 24,
+    question: 'Sesama muslim kita harus saling .......',
+    options: ['Menyayangi', 'Bertengkar', 'Bermusuhan', 'Membenci'],
+    correct: 0,
+    visual: 'hidup_rukun',
+    topic: 'Akhlak Terpuji',
+  },
+  {
+    id: 'mc-25',
+    no: 25,
+    question: 'Masjid adalah tempat ibadah umat ….',
+    options: ['Islam', 'Hindu', 'Budha', 'Kristen'],
+    correct: 0,
+    visual: 'masjid',
+    topic: 'Pengenalan Islam',
+  },
+  {
+    id: 'mc-26',
+    no: 26,
+    question: 'Gambar di samping menunjukkan orang yang sedang ….',
+    options: ['Menari', 'Tidur', 'menyapu', 'sholat'],
+    correct: 3,
+    visual: 'sholat',
+    topic: 'Ibadah Sholat',
+  },
+  {
+    id: 'mc-27',
+    no: 27,
+    question: 'Huruf hijaiyah di samping dibaca ….',
+    options: ['alif', 'tak', 'jim', 'bak'],
+    correct: 0,
+    arabic: 'ا',
+    arabicCaption: 'Huruf hijaiyah pertama',
+    needsTeacherVerification: true,
+    topic: 'Huruf Hijaiyah',
+  },
+  {
+    id: 'mc-28',
+    no: 28,
+    question: 'Huruf hijaiyah di samping dibaca ….',
+    options: ['alif', 'tak', 'sak', 'bak'],
+    correct: 3,
+    arabic: 'ب',
+    arabicCaption: 'Huruf hijaiyah bertitik satu di bawah',
+    needsTeacherVerification: true,
+    topic: 'Huruf Hijaiyah',
+  },
+  {
+    id: 'mc-29',
+    no: 29,
+    question: 'Huruf hijaiyah di samping dibaca ….',
+    options: ['alif', 'tak', 'dal', 'sak'],
+    correct: 1,
+    arabic: 'ت',
+    arabicCaption: 'Huruf hijaiyah bertitik dua di atas',
+    needsTeacherVerification: true,
+    topic: 'Huruf Hijaiyah',
+  },
+  {
+    id: 'mc-30',
+    no: 30,
+    question: 'Songkok alat sholat untuk ….',
+    options: ['pria', 'wanita', 'bibi', 'nenek'],
+    correct: 0,
+    visual: 'songkok',
+    topic: 'Perlengkapan Sholat',
+  },
+  {
+    id: 'mc-31',
+    no: 31,
+    question: 'Gambar di samping adalah alat untuk ….',
+    options: ['duduk', 'belajar', 'bermain', 'sholat'],
+    correct: 3,
+    visual: 'sajadah',
+    topic: 'Perlengkapan Sholat',
+  },
+  {
+    id: 'mc-32',
+    no: 32,
+    question: 'Mukena adalah alat sholat untuk ….',
+    options: ['pria', 'wanita', 'laki-laki', 'kakek'],
+    correct: 1,
+    visual: 'mukena',
+    topic: 'Perlengkapan Sholat',
+  },
+  {
+    id: 'mc-33',
+    no: 33,
+    question: 'Gambar di samping adalah orang sedang …..',
+    options: ['mandi', 'cuci muka', 'cuci tangan', 'berwudhu'],
+    correct: 3,
+    visual: 'wudhu',
+    topic: 'Thaharah',
+  },
+  {
+    id: 'mc-34',
+    no: 34,
+    question: 'Al-Qur’an adalah kitab suci umat ….',
+    options: ['Hindu', 'Islam', 'Kristen', 'Budha'],
+    correct: 1,
+    visual: 'quran',
+    topic: 'Kitab Suci',
+  },
+  {
+    id: 'mc-35',
+    no: 35,
+    question: 'Gambar di samping adalah anak sedang …..',
+    options: ['bermain', 'duduk', 'mengaji', 'mengobrol'],
+    correct: 2,
+    visual: 'mengaji',
+    topic: 'Mengaji',
+  },
+];
+
+export const PAI_ESSAY_QUESTIONS: EssayQuestion[] = [
+  {
+    id: 'essay-1',
+    no: 1,
+    question: 'Cara mensucikan hadats kecil dengan cara ….',
+    keywords: ['wudhu', 'berwudhu', 'wudu', 'berwudu'],
+    ideal: 'Berwudhu',
+    visual: 'wudhu',
+    topic: 'Thaharah',
+  },
+  {
+    id: 'essay-2',
+    no: 2,
+    question: 'Sebutkan shalat wajib dalam sehari!',
+    keywords: [
+      'subuh',
+      'dzuhur',
+      'zuhur',
+      'dhuhur',
+      'ashar',
+      'asar',
+      'maghrib',
+      'magrib',
+      'isya',
+      '5 waktu',
+      'lima waktu',
+    ],
+    ideal: '5 waktu (Subuh, Dzuhur, Ashar, Maghrib, Isya)',
+    visual: 'sholat',
+    topic: 'Ibadah Sholat',
+  },
+  {
+    id: 'essay-3',
+    no: 3,
+    question: 'Siapa Rosul Allah SWT yang terakhir?',
+    keywords: ['muhammad'],
+    ideal: 'Nabi Muhammad SAW',
+    visual: 'cahaya_nabi',
+    topic: 'Kisah Nabi',
+  },
+  {
+    id: 'essay-4',
+    no: 4,
+    question: 'Sebutkan kitab suci umat Islam!',
+    keywords: ['quran', "qur'an", 'qur’an', 'alquran', 'al-quran', "al-qur'an", 'al-qur’an', 'al quran'],
+    ideal: "Al-Qur'an",
+    visual: 'quran',
+    topic: 'Kitab Suci',
+  },
+  {
+    id: 'essay-5',
+    no: 5,
+    question: 'Kita naik haji ke kota ….',
+    keywords: ['mekkah', 'makkah', 'mekah', 'makah'],
+    ideal: 'Mekkah (Makkah)',
+    visual: 'haji',
+    topic: 'Ibadah Haji',
+  },
+];
+
+export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
+  pkn: {
+    id: 'pkn',
+    shortLabel: 'PKN',
+    subjectName: 'Pendidikan Kewarganegaraan (PKN)',
+    examTime: '07.30 – 09.00 WIB',
+    mcQuestions: PKN_MC_QUESTIONS,
+    essayQuestions: PKN_ESSAY_QUESTIONS,
+    description:
+      'Kuis PKN ramah visual yang membahas hidup rukun, toleransi beragama, keberagaman suku dan profesi, cinta lingkungan, musyawarah, serta tertib berlalu lintas.',
+  },
+  pai: {
+    id: 'pai',
+    shortLabel: 'PAI',
+    subjectName: 'Pendidikan Agama Islam (PAI)',
+    examTime: '07.30 – 09.00 WIB',
+    mcQuestions: PAI_MC_QUESTIONS,
+    essayQuestions: PAI_ESSAY_QUESTIONS,
+    description:
+      'Kuis PAI ramah visual yang membahas rukun Islam, wudhu, sholat, huruf hijaiyah, akhlak terpuji, dan pengenalan kitab suci.',
+  },
+  matematika: {
+    id: 'matematika',
+    shortLabel: 'Matematika',
+    subjectName: 'Matematika',
+    schedule: 'Selasa, 8 Desember',
+    examTime: '07.30 – 09.00 WIB',
+    mcQuestions: MATEMATIKA_MC_QUESTIONS,
+    essayQuestions: MATEMATIKA_ESSAY_QUESTIONS,
+    description:
+      'Kuis Matematika ramah visual yang membahas membilang benda, penjumlahan dan pengurangan bergambar, mengenal uang Rupiah, pengukuran panjang dan berat, membaca jam, serta bangun datar.',
+  },
+  indonesia: {
+    id: 'indonesia',
+    shortLabel: 'B. Indonesia',
+    subjectName: 'Bahasa Indonesia',
+    schedule: 'Selasa, 8 Desember',
+    examTime: '09.30 – 11.00 WIB',
+    mcQuestions: INDONESIA_MC_QUESTIONS,
+    essayQuestions: INDONESIA_ESSAY_QUESTIONS,
+    description:
+      'Kuis Bahasa Indonesia ramah visual yang membahas anggota tubuh, keluarga, sapaan sopan, kebersihan diri, kegiatan sehari-hari, mengenal hewan dan warna, serta menyalin kata sederhana.',
+  },
+};
+
+export const HIJAIYAH_PRESETS: Array<{ label: string; arabic: string; caption: string }> = [
+  { label: 'Alif (ا)', arabic: 'ا', caption: 'Huruf hijaiyah pertama' },
+  { label: 'Ba / Bak (ب)', arabic: 'ب', caption: 'Huruf hijaiyah bertitik satu di bawah' },
+  { label: 'Ta / Tak (ت)', arabic: 'ت', caption: 'Huruf hijaiyah bertitik dua di atas' },
+  { label: 'Tsa / Sak (ث)', arabic: 'ث', caption: 'Huruf hijaiyah bertitik tiga di atas' },
+  { label: 'Jim (ج)', arabic: 'ج', caption: 'Huruf hijaiyah bertitik satu di tengah' },
+  { label: 'Dal (د)', arabic: 'د', caption: 'Huruf hijaiyah tanpa titik' },
+];
+
+export function checkEssayAnswer(
+  subject: SubjectId,
+  questionIndex: number,
+  rawInput: string
+): boolean {
+  const ans = rawInput.toLowerCase().trim();
+  if (!ans) return false;
+  const list = SUBJECT_EXAMS[subject].essayQuestions;
+  const q = list[questionIndex];
+  if (!q) return false;
+
+  if (subject === 'pai' && questionIndex === 1) {
+    const waktuGroups = [
+      ['subuh', 'shubuh'],
+      ['dzuhur', 'zuhur', 'dhuhur'],
+      ['ashar', 'asar'],
+      ['maghrib', 'magrib'],
+      ['isya', 'isha'],
+    ];
+    const matchedGroups = waktuGroups.filter((group) =>
+      group.some((variant) => ans.includes(variant))
+    ).length;
+    return (
+      matchedGroups >= 3 ||
+      ans.includes('5 waktu') ||
+      ans.includes('lima waktu') ||
+      ans === '5'
+    );
+  }
+
+  return q.keywords.some((k) => ans.includes(k));
+}
+
+export function getGradeDetails(score: number): {
+  grade: string;
+  label: string;
+  greeting: string;
+} {
+  if (score >= 90) {
+    return {
+      grade: 'A',
+      label: 'Sangat Baik',
+      greeting: 'Luar biasa! Hasil belajarmu sangat memuaskan.',
+    };
+  }
+  if (score >= 75) {
+    return {
+      grade: 'B',
+      label: 'Baik',
+      greeting: 'Bagus sekali! Pertahankan semangat belajarmu.',
+    };
+  }
+  if (score >= 60) {
+    return {
+      grade: 'C',
+      label: 'Cukup',
+      greeting: 'Cukup baik, ayo berlatih lagi agar semakin lancar.',
+    };
+  }
+  return {
+    grade: 'D',
+    label: 'Perlu Bimbingan',
+    greeting: 'Tetap semangat belajar ya, kamu pasti bisa lebih baik!',
+  };
+}

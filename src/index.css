@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode for Low-Vision Students: black text on bright yellow or white */
+html.high-contrast,
+html.high-contrast body {
+  background-color: #fef08a !important;
+  color: #000000 !important;
+}
+
+html.high-contrast *:not(svg):not(svg *) {
+  color: #000000 !important;
+}
+
+html.high-contrast input::placeholder,
+html.high-contrast textarea::placeholder {
+  color: #000000 !important;
+  opacity: 0.72 !important;
+}
+
+html.high-contrast .min-h-screen {
+  background-color: #fef08a !important;
+}
+
+html.high-contrast header,
+html.high-contrast footer,
+html.high-contrast main,
+html.high-contrast aside,
+html.high-contrast section,
+html.high-contrast article,
+html.high-contrast figure,
+html.high-contrast .bg-white,
+html.high-contrast .bg-slate-50,
+html.high-contrast .bg-slate-50\/50,
+html.high-contrast .bg-slate-50\/60,
+html.high-contrast .bg-slate-50\/70,
+html.high-contrast .bg-slate-100,
+html.high-contrast .bg-slate-200,
+html.high-contrast .bg-slate-200\/70,
+html.high-contrast .bg-red-50\/30,
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea,
+html.high-contrast table,
+html.high-contrast th,
+html.high-contrast td {
+  background-color: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast .bg-slate-200\/80 {
+  background-color: #000000 !important;
+}
+
+/* Bright yellow highlights for primary actions, active selections, and status callouts */
+html.high-contrast .bg-teal-700,
+html.high-contrast .bg-teal-800,
+html.high-contrast .bg-emerald-600,
+html.high-contrast .bg-red-600,
+html.high-contrast .bg-teal-50,
+html.high-contrast .bg-teal-50\/40,
+html.high-contrast .bg-teal-50\/70,
+html.high-contrast .bg-teal-50\/80,
+html.high-contrast .bg-emerald-50,
+html.high-contrast .bg-amber-50,
+html.high-contrast .bg-red-50,
+html.high-contrast .bg-red-100,
+html.high-contrast .bg-yellow-300,
+html.high-contrast [aria-pressed='true'],
+html.high-contrast [aria-checked='true'],
+html.high-contrast .shadow-xs {
+  background-color: #fde047 !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast span.bg-teal-700,
+html.high-contrast span.bg-emerald-600,
+html.high-contrast span.bg-red-600,
+html.high-contrast span.bg-slate-100 {
+  border: 2px solid #000000 !important;
+}
+
+html.high-contrast .bg-teal-700:hover,
+html.high-contrast .bg-teal-800:hover,
+html.high-contrast button:not(:disabled):hover,
+html.high-contrast a:hover,
+html.high-contrast tbody tr:hover {
+  background-color: #facc15 !important;
+}
+
+html.high-contrast header,
+html.high-contrast footer,
+html.high-contrast main,
+html.high-contrast aside,
+html.high-contrast section,
+html.high-contrast article,
+html.high-contrast button,
+html.high-contrast input,
+html.high-contrast select,
+html.high-contrast textarea,
+html.high-contrast figure,
+html.high-contrast [role='status'] {
+  border-width: 2px !important;
+  border-color: #000000 !important;
+}
+
+html.high-contrast [role='progressbar'] {
+  background-color: #ffffff !important;
+  border: 2px solid #000000 !important;
+  height: 14px !important;
+}
+
+html.high-contrast [role='progressbar'] > div {
+  background-color: #000000 !important;
+}
+
+html.high-contrast [aria-current='step'],
+html.high-contrast :focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
+html.high-contrast .bg-slate-900\/50 {
+  background-color: rgba(0, 0, 0, 0.78) !important;
+}
+
+html.high-contrast .bg-slate-900\/50 > div {
+  background-color: #ffffff !important;
+  border: 3px solid #000000 !important;
+}
+
+html.high-contrast a {
+  text-decoration: underline !important;
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}
