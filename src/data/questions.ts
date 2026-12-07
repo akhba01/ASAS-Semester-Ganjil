@@ -514,6 +514,66 @@ export const GENERATED_IMAGES: Partial<Record<VisualKey, { src: string; alt: str
     alt: 'Ilustrasi siswa-siswi melakukan senam pagi bersama di halaman sekolah',
     caption: 'Senam pagi bersama agar tubuh sehat dan bugar',
   },
+  bi_ikan_air: {
+    src: '/src/assets/images/bi_ikan_di_air_1796681230005.jpg',
+    alt: 'Ilustrasi ikan berwarna oranye berenang gembira di dalam air jernih bersama tanaman air',
+    caption: 'Ikan hidup dan berenang di air',
+  },
+  bi_ayam_2kaki: {
+    src: '/src/assets/images/bi_ayam_dua_kaki_1796681244957.jpg',
+    alt: 'Ilustrasi seekor ayam berdiri di atas rumput hijau dengan dua kaki kuning terlihat jelas',
+    caption: 'Ayam memiliki dua kaki yang terlihat jelas',
+  },
+  bi_siram_tanaman: {
+    src: '/src/assets/images/bi_siram_tanaman_1796681231112.jpg',
+    alt: 'Ilustrasi siswi tersenyum menyiram tanaman bunga di taman sekolah dengan gembor biru',
+    caption: 'Menyiram tanaman di taman saat waktu luang',
+  },
+  bi_cuci_piring: {
+    src: '/src/assets/images/bi_cuci_piring_1796681231002.jpg',
+    alt: 'Ilustrasi anak membantu mencuci piring dengan busa sabun di dapur yang bersih',
+    caption: 'Membantu orang tua mencuci piring di dapur',
+  },
+  bi_rani_menari: {
+    src: '/src/assets/images/bi_rani_menari_1796681236607.jpg',
+    alt: 'Ilustrasi siswi memakai busana tari batik tradisional sedang menari di pentas seni sekolah',
+    caption: 'Rani sedang menari di pentas seni sekolah',
+  },
+  mtk_termometer: {
+    src: '/src/assets/images/mtk_termometer_suhu_1796681236935.jpg',
+    alt: 'Ilustrasi termometer kaca dengan cairan merah untuk mengukur suhu',
+    caption: 'Termometer — alat untuk mengukur suhu',
+  },
+  bi_ibu_menyapu: {
+    src: '/src/assets/images/bi_menyapu_lantai_1796681507383.jpg',
+    alt: 'Ilustrasi anak membantu menyapu lantai ruang tamu menggunakan sapu agar bersih',
+    caption: 'Membantu orang tua menyapu lantai di rumah',
+  },
+  bi_anak_tidur: {
+    src: '/src/assets/images/bi_anak_tidur_nyenyak_1796681512066.jpg',
+    alt: 'Ilustrasi anak sedang tidur nyenyak di tempat tidur pada malam hari',
+    caption: 'Istirahat tidur malam saat badan lelah dan mengantuk',
+  },
+  bi_masker: {
+    src: '/src/assets/images/bi_pakai_masker_1796681514594.jpg',
+    alt: 'Ilustrasi siswi memakai masker kesehatan biru dengan benar di sekolah',
+    caption: 'Memakai masker untuk menjaga kesehatan diri',
+  },
+  bi_apel: {
+    src: '/src/assets/images/bi_buah_apel_1796681513445.jpg',
+    alt: 'Ilustrasi satu buah apel merah segar dengan daun hijau di atas meja',
+    caption: 'Buah apel merah yang segar dan sehat',
+  },
+  pura: {
+    src: '/src/assets/images/pkn_pura_bali_1796681513968.jpg',
+    alt: 'Ilustrasi bangunan Pura tempat ibadah umat Hindu dengan gerbang Candi Bentar dan atap Meru',
+    caption: 'Pura — tempat ibadah umat agama Hindu',
+  },
+  vihara: {
+    src: '/src/assets/images/pkn_vihara_buddha_1796681512336.jpg',
+    alt: 'Ilustrasi bangunan Vihara tempat ibadah umat Buddha dengan atap berundak merah dan emas',
+    caption: 'Vihara — tempat ibadah umat agama Buddha',
+  },
 };
 
 export const PKN_MC_QUESTIONS: MCQuestion[] = [
@@ -1398,7 +1458,7 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
     mcQuestions: PKN_MC_QUESTIONS,
     essayQuestions: PKN_ESSAY_QUESTIONS,
     description:
-      'Kuis PKN ramah visual yang membahas hidup rukun, toleransi beragama, keberagaman suku dan profesi, cinta lingkungan, musyawarah, serta tertib berlalu lintas.',
+      'Ujian PKN ramah visual yang membahas hidup rukun, toleransi beragama, keberagaman suku dan profesi, cinta lingkungan, musyawarah, serta tertib berlalu lintas.',
   },
   pai: {
     id: 'pai',
@@ -1409,7 +1469,7 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
     mcQuestions: PAI_MC_QUESTIONS,
     essayQuestions: PAI_ESSAY_QUESTIONS,
     description:
-      'Kuis PAI ramah visual yang membahas rukun Islam, wudhu, sholat, huruf hijaiyah, akhlak terpuji, dan pengenalan kitab suci.',
+      'Ujian PAI ramah visual yang membahas rukun Islam, wudhu, sholat, huruf hijaiyah, akhlak terpuji, dan pengenalan kitab suci.',
   },
   matematika: {
     id: 'matematika',
@@ -1420,7 +1480,7 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
     mcQuestions: MATEMATIKA_MC_QUESTIONS,
     essayQuestions: MATEMATIKA_ESSAY_QUESTIONS,
     description:
-      'Kuis Matematika ramah visual yang membahas membilang benda, penjumlahan dan pengurangan bergambar, mengenal uang Rupiah, pengukuran panjang dan berat, membaca jam, serta bangun datar.',
+      'Ujian Matematika ramah visual yang membahas membilang benda, penjumlahan dan pengurangan bergambar, mengenal uang Rupiah, pengukuran panjang dan berat, membaca jam, serta bangun datar.',
   },
   indonesia: {
     id: 'indonesia',
@@ -1431,7 +1491,7 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
     mcQuestions: INDONESIA_MC_QUESTIONS,
     essayQuestions: INDONESIA_ESSAY_QUESTIONS,
     description:
-      'Kuis Bahasa Indonesia ramah visual yang membahas anggota tubuh, keluarga, sapaan sopan, kebersihan diri, kegiatan sehari-hari, mengenal hewan dan warna, serta menyalin kata sederhana.',
+      'Ujian Bahasa Indonesia ramah visual yang membahas anggota tubuh, keluarga, sapaan sopan, kebersihan diri, kegiatan sehari-hari, mengenal hewan dan warna, serta menyalin kata sederhana.',
   },
 };
 

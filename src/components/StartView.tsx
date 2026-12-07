@@ -285,7 +285,7 @@ export function StartView({
                 Identitas Peserta
               </h2>
               <p className="mt-1 text-sm text-slate-500">
-                Lengkapi data dirimu sebelum memulai kuis {examConfig.shortLabel}.
+                Lengkapi data dirimu sebelum memulai ujian {examConfig.shortLabel}.
               </p>
             </div>
 
@@ -514,7 +514,7 @@ export function StartView({
                   onClick={onResumeQuiz}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 whitespace-nowrap cursor-pointer"
                 >
-                  Lanjutkan Kuis {examConfig.shortLabel}
+                  Lanjutkan Ujian {examConfig.shortLabel}
                   <ArrowRight className="h-5 w-5" />
                 </button>
                 <button
@@ -531,7 +531,7 @@ export function StartView({
                 onClick={onStartQuiz}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-base font-bold text-white transition-colors hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 whitespace-nowrap cursor-pointer"
               >
-                Mulai Kuis {examConfig.shortLabel}
+                Mulai Ujian {examConfig.shortLabel}
                 <ArrowRight className="h-5 w-5" />
               </button>
             )}

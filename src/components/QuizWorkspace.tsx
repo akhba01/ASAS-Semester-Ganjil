@@ -295,7 +295,7 @@ export function QuizWorkspace({
             <AlertTriangle className="h-5 w-5 shrink-0 animate-pulse" />
             <span>
               {isCriticalMinute
-                ? `Waktu hampir habis! Sisa waktu tinggal ${formatRemainingTime(remainingSeconds)}. Segera periksa dan selesaikan kuis.`
+                ? `Waktu hampir habis! Sisa waktu tinggal ${formatRemainingTime(remainingSeconds)}. Segera periksa dan selesaikan ujian.`
                 : `Peringatan waktu: Sisa waktu tersisa ${formatRemainingTime(remainingSeconds)} (kurang dari 5 menit). Ayo periksa kembali jawabanmu.`}
             </span>
           </div>
@@ -730,7 +730,7 @@ export function QuizWorkspace({
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                   Kamu baru menjawab {answeredCount} dari {totalQuestions} soal. Apakah
-                  kamu ingin mengakhiri kuis sekarang atau kembali memeriksa soal yang
+                  kamu ingin mengakhiri ujian sekarang atau kembali memeriksa soal yang
                   kosong?
                 </p>
               </div>

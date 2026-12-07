@@ -346,10 +346,10 @@ export default function App() {
     screen === 'quiz'
       ? 'Selesai Ujian'
       : screen === 'result'
-        ? 'Ulangi Kuis'
+        ? 'Ulangi Ujian'
         : hasInProgressSession
-          ? 'Lanjutkan Kuis'
-          : `Mulai Kuis ${examConfig.shortLabel}`;
+          ? 'Lanjutkan Ujian'
+          : `Mulai Ujian ${examConfig.shortLabel}`;
 
   const completedAtDate = currentSession.completedAt
     ? new Date(currentSession.completedAt)
@@ -365,7 +365,7 @@ export default function App() {
             onClick={() => setScreen('start')}
             className="font-display text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Kuis SLB Putera Bangsa
+            Ujian SLB Putera Bangsa
           </button>
 
           <nav
@@ -600,7 +600,7 @@ export default function App() {
                   id="header-confirm-title"
                   className="font-display text-lg font-bold text-slate-900"
                 >
-                  Selesaikan kuis {examConfig.shortLabel} sekarang?
+                  Selesaikan ujian {examConfig.shortLabel} sekarang?
                 </h3>
                 <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                   Masih ada {unansweredCount} dari {totalQuestions} soal yang belum
