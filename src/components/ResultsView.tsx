@@ -19,6 +19,7 @@ import {
   getGradeDetails,
 } from '../data/questions';
 import { downloadResultsPdf } from '../services/pdfReport';
+import { CategoryProgressChart } from './CategoryProgressChart';
 import { QuizMode, StudentInfo } from './StartView';
 
 interface ResultsViewProps {
@@ -31,6 +32,8 @@ interface ResultsViewProps {
   mcAnswers: Array<number | null>;
   essayAnswers: string[];
   completedAt: Date;
+  timedOut?: boolean;
+  highContrast?: boolean;
   onRestartQuiz: () => void;
 }
 
@@ -64,6 +67,8 @@ export function ResultsView({
   mcAnswers,
   essayAnswers,
   completedAt,
+  timedOut = false,
+  highContrast = false,
   onRestartQuiz,
 }: ResultsViewProps) {
   const [filter, setFilter] = useState<ReviewFilter>('all');
@@ -259,7 +264,10 @@ export function ResultsView({
                 <strong className="text-slate-900">{studentKelas}</strong>
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-500">Selesai pada {formattedDate}</p>
+            <p className="mt-1 text-xs text-slate-500">
+              Selesai pada {formattedDate}
+              {timedOut ? ' · Waktu ujian berakhir (otomatis diselesaikan)' : ''}
+            </p>
 
             {/* Score Breakdown */}
             <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-slate-200/80 pt-4">
@@ -363,6 +371,13 @@ export function ResultsView({
           </div>
         )}
       </section>
+
+      {/* Category Progress Bar Chart */}
+      <CategoryProgressChart
+        items={allItems}
+        subjectLabel={examConfig.shortLabel}
+        highContrast={highContrast}
+      />
 
       {/* Detailed Answer Review List */}
       <section className="mt-6">

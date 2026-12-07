@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import {
   AlertCircle,
+  AlertTriangle,
   Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Clock,
   Contrast,
   Flag,
   Type,
@@ -20,6 +22,7 @@ import {
 } from '../data/questions';
 import { OptionThumbnail, QuestionVisual } from './QuestionVisual';
 import { QuizMode, StudentInfo, TextScale } from './StartView';
+import { FIVE_MINUTES_SECONDS, formatRemainingTime } from '../utils/sessionStorage';
 
 interface QuizWorkspaceProps {
   subject: SubjectId;
@@ -40,6 +43,7 @@ interface QuizWorkspaceProps {
   onChangeEssayAnswer: (essayIdx: number, value: string) => void;
   flaggedIndices: Set<number>;
   onToggleFlag: (index: number) => void;
+  remainingSeconds: number;
   onFinishQuiz: () => void;
 }
 
@@ -66,6 +70,7 @@ export function QuizWorkspace({
   onChangeEssayAnswer,
   flaggedIndices,
   onToggleFlag,
+  remainingSeconds,
   onFinishQuiz,
 }: QuizWorkspaceProps) {
   const [navFilter, setNavFilter] = useState<NavFilter>('all');
@@ -86,6 +91,9 @@ export function QuizWorkspace({
 
   const isFlagged = flaggedIndices.has(currentIndex);
   const subjectLabel = SUBJECT_EXAMS[subject].shortLabel;
+  const isFiveMinuteWarning =
+    remainingSeconds > 0 && remainingSeconds <= FIVE_MINUTES_SECONDS;
+  const isCriticalMinute = remainingSeconds > 0 && remainingSeconds <= 60;
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -212,6 +220,23 @@ export function QuizWorkspace({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div
+              aria-label="Sisa waktu ujian"
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold tabular-nums whitespace-nowrap shrink-0 transition-colors ${
+                isCriticalMinute
+                  ? 'border-red-500 bg-red-50 text-red-900 ring-1 ring-red-400'
+                  : isFiveMinuteWarning
+                    ? 'border-amber-500 bg-amber-50 text-amber-950 ring-1 ring-amber-400'
+                    : 'border-slate-200 bg-white text-slate-800'
+              }`}
+            >
+              {isFiveMinuteWarning ? (
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 animate-pulse" />
+              ) : (
+                <Clock className="h-3.5 w-3.5 text-teal-700 shrink-0" />
+              )}
+              <span>Sisa Waktu {formatRemainingTime(remainingSeconds)}</span>
+            </div>
             <span className="text-sm font-semibold text-slate-700 tabular-nums">
               Terjawab {answeredCount} dari {totalQuestions} ({progressPct}%)
             </span>
@@ -257,6 +282,24 @@ export function QuizWorkspace({
             style={{ transform: `scaleX(${Math.max(0.02, answeredCount / totalQuestions)})` }}
           />
         </div>
+
+        {isFiveMinuteWarning && (
+          <div
+            role="alert"
+            className={`mt-3 flex items-center gap-3 rounded-xl border px-4 py-3 text-sm font-semibold ${
+              isCriticalMinute
+                ? 'border-red-400 bg-red-50 text-red-950'
+                : 'border-amber-400 bg-amber-50 text-amber-950'
+            }`}
+          >
+            <AlertTriangle className="h-5 w-5 shrink-0 animate-pulse" />
+            <span>
+              {isCriticalMinute
+                ? `Waktu hampir habis! Sisa waktu tinggal ${formatRemainingTime(remainingSeconds)}. Segera periksa dan selesaikan kuis.`
+                : `Peringatan waktu: Sisa waktu tersisa ${formatRemainingTime(remainingSeconds)} (kurang dari 5 menit). Ayo periksa kembali jawabanmu.`}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Two-Zone Educational Layout */}

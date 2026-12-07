@@ -223,6 +223,20 @@ export interface TeacherOverride {
 
 export type TeacherOverridesMap = Record<string, TeacherOverride>;
 
+export interface ExamScheduleItem {
+  name: string;
+  time: string;
+  classes: string;
+  subjectId?: SubjectId;
+  status: 'available' | 'upcoming';
+}
+
+export interface ExamScheduleDay {
+  dayNumber: number;
+  dateLabel: string;
+  items: ExamScheduleItem[];
+}
+
 export interface SubjectExamConfig {
   id: SubjectId;
   shortLabel: string;
@@ -237,10 +251,138 @@ export interface SubjectExamConfig {
 export const SCHOOL_INFO = {
   foundation: 'Yayasan Putera Bangsa',
   schoolName: 'Sekolah Luar Biasa B-C "Putera Bangsa"',
-  address: 'Jl. Hasannudin No. 111, Telp. (0351) 369864 · Desa Pagotan, Kec. Geger, Kab. Madiun',
-  examTitle: 'Penilaian Sumatif Akhir Semester Ganjil',
+  address:
+    'Jl. Hasannudin No. 111, Telp. (0351) 369864 · Desa Pagotan, Kec. Geger, Kab. Madiun',
+  examTitle: 'Sumatif Akhir Semester Ganjil',
   academicYear: 'Tahun Pelajaran 2026/2027',
 };
+
+export const OFFICIAL_EXAM_SCHEDULE: ExamScheduleDay[] = [
+  {
+    dayNumber: 1,
+    dateLabel: 'Senin, 07 Desember 2026',
+    items: [
+      {
+        name: 'Pendidikan Agama Islam dan Budi Pekerti',
+        time: '07.30 – 08.30 WIB',
+        classes: 'Kelas 1–2, 3–6, 7–8, 10–12',
+        subjectId: 'pai',
+        status: 'available',
+      },
+      {
+        name: 'Pendidikan Pancasila (PKN)',
+        time: '08.30 – 09.30 WIB',
+        classes: 'Kelas 1–2, 3–6, 7–8, 10–12',
+        subjectId: 'pkn',
+        status: 'available',
+      },
+    ],
+  },
+  {
+    dayNumber: 2,
+    dateLabel: 'Selasa, 08 Desember 2026',
+    items: [
+      {
+        name: 'Bahasa Indonesia',
+        time: '07.30 – 08.30 WIB',
+        classes: 'Kelas 1–2, 3–6, 7–8, 10–12',
+        subjectId: 'indonesia',
+        status: 'available',
+      },
+      {
+        name: 'Matematika',
+        time: '08.30 – 09.30 WIB',
+        classes: 'Kelas 1–2, 3–6, 7–8, 10–12',
+        subjectId: 'matematika',
+        status: 'available',
+      },
+    ],
+  },
+  {
+    dayNumber: 3,
+    dateLabel: 'Rabu, 09 Desember 2026',
+    items: [
+      {
+        name: 'Ilmu Pengetahuan Alam (IPA)',
+        time: '07.30 – 08.30 WIB',
+        classes: 'Kelas 7–8, 10–12',
+        status: 'upcoming',
+      },
+      {
+        name: 'Ilmu Pengetahuan Sosial (IPS)',
+        time: '08.30 – 09.30 WIB',
+        classes: 'Kelas 7–8, 10–12',
+        status: 'upcoming',
+      },
+      {
+        name: 'Bahasa Inggris',
+        time: '07.30–08.30 (Kls 3–6) · 09.15–10.15 (Kls 7–12)',
+        classes: 'Kelas 3–6, 7–8, 10–12',
+        status: 'upcoming',
+      },
+      {
+        name: 'IPAS',
+        time: '08.30 – 09.30 WIB',
+        classes: 'Kelas 3–6',
+        status: 'upcoming',
+      },
+      {
+        name: 'PJOK',
+        time: '07.30 – 08.30 WIB',
+        classes: 'Kelas 1–2, 3–6',
+        status: 'upcoming',
+      },
+      {
+        name: 'ProgSus',
+        time: '08.30 – 09.30 WIB',
+        classes: 'Kelas 1–2, 3–6',
+        status: 'upcoming',
+      },
+    ],
+  },
+  {
+    dayNumber: 4,
+    dateLabel: 'Kamis, 10 Desember 2026',
+    items: [
+      {
+        name: 'PJOK',
+        time: '07.30 – 08.30 WIB',
+        classes: 'Kelas 3–6',
+        status: 'upcoming',
+      },
+      {
+        name: 'ProgSus',
+        time: '08.30 – 09.30 WIB',
+        classes: 'Kelas 3–6',
+        status: 'upcoming',
+      },
+    ],
+  },
+  {
+    dayNumber: 5,
+    dateLabel: 'Jumat, 11 Desember 2026',
+    items: [
+      {
+        name: 'Seni Budaya (Musik / Rupa / Teater / Tari)',
+        time: '07.30 – 08.30 WIB',
+        classes: 'Kelas 1–2, 3–6, 7–8, 10–12',
+        status: 'upcoming',
+      },
+      {
+        name: 'Bahasa Jawa',
+        time: '08.30 – 09.30 WIB',
+        classes: 'Kelas 1–2, 3–6, 7–8, 10–12',
+        status: 'upcoming',
+      },
+      {
+        name: 'Kel. Ketrampilan (Tata Busana / Tata Boga / TIK)',
+        time: '09.15 – 10.15 WIB',
+        classes: 'Kelas 7–8, 10–12',
+        status: 'upcoming',
+      },
+    ],
+  },
+];
 
 export const GENERATED_IMAGES: Partial<Record<VisualKey, { src: string; alt: string; caption: string }>> = {
   // PAI
@@ -309,6 +451,68 @@ export const GENERATED_IMAGES: Partial<Record<VisualKey, { src: string; alt: str
     src: '/src/assets/images/pkn_upacara_bendera_1796590508449.jpg',
     alt: 'Ilustrasi siswa berbaris rapi mengikuti upacara bendera hari Senin di halaman sekolah',
     caption: 'Upacara bendera rutin setiap hari Senin di sekolah',
+  },
+  // Matematika
+  mtk_penggaris: {
+    src: '/src/assets/images/mtk_penggaris_sekolah_1796680588313.jpg',
+    alt: 'Ilustrasi penggaris kayu kuning dengan skala sentimeter di atas meja belajar',
+    caption: 'Penggaris — alat untuk mengukur panjang benda',
+  },
+  mtk_timbangan_berat: {
+    src: '/src/assets/images/mtk_timbangan_berat_1796680591499.jpg',
+    alt: 'Ilustrasi timbangan meja berwarna toska dengan angka kilogram',
+    caption: 'Timbangan — alat untuk mengukur berat benda',
+  },
+  mtk_lama_belajar_2jam: {
+    src: '/src/assets/images/mtk_belajar_malam_1796680589259.jpg',
+    alt: 'Ilustrasi siswi belajar membaca buku di bawah lampu meja pada malam hari',
+    caption: 'Irma belajar dari pukul 19.00 hingga 21.00',
+  },
+  // Bahasa Indonesia
+  bi_sapa_guru_pagi: {
+    src: '/src/assets/images/bi_sapa_guru_pagi_1796680590608.jpg',
+    alt: 'Ilustrasi siswi menyapa Bu Guru dengan ramah di halaman sekolah pada pagi hari',
+    caption: 'Wati menyapa Bu Guru saat bertemu di pagi hari',
+  },
+  bi_cuci_tangan: {
+    src: '/src/assets/images/bi_cuci_tangan_1796680592072.jpg',
+    alt: 'Ilustrasi anak mencuci tangan menggunakan sabun dan air bersih mengalir di wastafel',
+    caption: 'Mencuci tangan dengan sabun dan air mengalir sebelum makan',
+  },
+  bi_membaca_buku: {
+    src: '/src/assets/images/bi_membaca_buku_1796680589959.jpg',
+    alt: 'Ilustrasi siswi duduk di meja belajar sambil membaca buku cerita dengan gembira',
+    caption: 'Irma sedang membaca buku di kelas',
+  },
+  mtk_timbangan_orang: {
+    src: '/src/assets/images/mtk_timbangan_badan_1796680683392.jpg',
+    alt: 'Ilustrasi timbangan badan digital untuk mengukur berat badan anak',
+    caption: 'Timbangan badan — alat untuk mengukur berat badan',
+  },
+  mtk_jam_dinding: {
+    src: '/src/assets/images/mtk_jam_dinding_kelas_1796680680636.jpg',
+    alt: 'Ilustrasi jam dinding kelas yang jelas untuk mengetahui waktu',
+    caption: 'Jam dinding — alat penunjuk waktu',
+  },
+  bi_ayah_koran: {
+    src: '/src/assets/images/bi_ayah_baca_koran_1796680680927.jpg',
+    alt: 'Ilustrasi ayah duduk santai sambil membaca koran pagi di ruang tamu',
+    caption: 'Ayah sedang membaca koran di ruang tamu',
+  },
+  bi_menyapu_halaman: {
+    src: '/src/assets/images/bi_menyapu_halaman_1796680680897.jpg',
+    alt: 'Ilustrasi anak menyapu daun kering di halaman rumah yang bersih dan asri',
+    caption: 'Menyapu halaman agar lingkungan bersih dan sehat',
+  },
+  bi_makan_sehat: {
+    src: '/src/assets/images/bi_makan_sehat_piring_1796680680992.jpg',
+    alt: 'Ilustrasi piring makan sehat berisi nasi, lauk, sayuran, dan buah segar',
+    caption: 'Makanan sehat bergizi seimbang',
+  },
+  bi_senam: {
+    src: '/src/assets/images/bi_senam_pagi_sekolah_1796680685846.jpg',
+    alt: 'Ilustrasi siswa-siswi melakukan senam pagi bersama di halaman sekolah',
+    caption: 'Senam pagi bersama agar tubuh sehat dan bugar',
   },
 };
 
@@ -1188,8 +1392,9 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
   pkn: {
     id: 'pkn',
     shortLabel: 'PKN',
-    subjectName: 'Pendidikan Kewarganegaraan (PKN)',
-    examTime: '07.30 – 09.00 WIB',
+    subjectName: 'Pendidikan Pancasila (PKN)',
+    schedule: 'Senin, 7 Desember',
+    examTime: '08.30 – 09.30 WIB',
     mcQuestions: PKN_MC_QUESTIONS,
     essayQuestions: PKN_ESSAY_QUESTIONS,
     description:
@@ -1199,7 +1404,8 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
     id: 'pai',
     shortLabel: 'PAI',
     subjectName: 'Pendidikan Agama Islam (PAI)',
-    examTime: '07.30 – 09.00 WIB',
+    schedule: 'Senin, 7 Desember',
+    examTime: '07.30 – 08.30 WIB',
     mcQuestions: PAI_MC_QUESTIONS,
     essayQuestions: PAI_ESSAY_QUESTIONS,
     description:
@@ -1210,7 +1416,7 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
     shortLabel: 'Matematika',
     subjectName: 'Matematika',
     schedule: 'Selasa, 8 Desember',
-    examTime: '07.30 – 09.00 WIB',
+    examTime: '08.30 – 09.30 WIB',
     mcQuestions: MATEMATIKA_MC_QUESTIONS,
     essayQuestions: MATEMATIKA_ESSAY_QUESTIONS,
     description:
@@ -1221,7 +1427,7 @@ export const SUBJECT_EXAMS: Record<SubjectId, SubjectExamConfig> = {
     shortLabel: 'B. Indonesia',
     subjectName: 'Bahasa Indonesia',
     schedule: 'Selasa, 8 Desember',
-    examTime: '09.30 – 11.00 WIB',
+    examTime: '07.30 – 08.30 WIB',
     mcQuestions: INDONESIA_MC_QUESTIONS,
     essayQuestions: INDONESIA_ESSAY_QUESTIONS,
     description:

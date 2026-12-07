@@ -133,9 +133,14 @@ html.high-contrast input,
 html.high-contrast select,
 html.high-contrast textarea,
 html.high-contrast figure,
-html.high-contrast [role='status'] {
+html.high-contrast [role='status'],
+html.high-contrast [role='alert'] {
   border-width: 2px !important;
   border-color: #000000 !important;
+}
+
+html.high-contrast [role='alert'] {
+  background-color: #fde047 !important;
 }
 
 html.high-contrast [role='progressbar'] {

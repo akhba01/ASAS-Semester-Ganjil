@@ -1,12 +1,25 @@
-import { ArrowRight, BookOpenCheck, CheckCircle2, ClipboardList, Contrast, Type } from 'lucide-react';
+import { useState } from 'react';
+import {
+  ArrowRight,
+  BookOpenCheck,
+  CalendarDays,
+  CheckCircle2,
+  ClipboardList,
+  Clock,
+  Contrast,
+  Type,
+  X,
+} from 'lucide-react';
 import {
   GENERATED_IMAGES,
+  OFFICIAL_EXAM_SCHEDULE,
   SCHOOL_INFO,
   SUBJECT_EXAMS,
   SubjectId,
   VisualKey,
 } from '../data/questions';
 import { BespokeSvgIllustration } from './QuestionVisual';
+import { formatRemainingTime } from '../utils/sessionStorage';
 
 export type QuizMode = 'exam' | 'practice';
 export type TextScale = 'normal' | 'large';
@@ -24,6 +37,8 @@ interface StartViewProps {
   onChangeStudentInfo: (next: StudentInfo) => void;
   quizMode: QuizMode;
   onChangeQuizMode: (mode: QuizMode) => void;
+  durationMinutes: number;
+  onChangeDurationMinutes: (minutes: number) => void;
   textScale: TextScale;
   onChangeTextScale: (scale: TextScale) => void;
   highContrast: boolean;
@@ -31,6 +46,9 @@ interface StartViewProps {
   onStartQuiz: () => void;
   onOpenTeacherGuide: () => void;
   hasInProgressSession: boolean;
+  savedAnsweredCount: number;
+  savedTotalQuestions: number;
+  savedRemainingSeconds: number;
   onResumeQuiz: () => void;
 }
 
@@ -51,16 +69,16 @@ const PREVIEW_BY_SUBJECT: Record<
     { key: 'mengaji', label: 'Mengaji' },
   ],
   matematika: [
-    { key: 'mtk_8_pensil', label: 'Membilang' },
+    { key: 'mtk_penggaris', label: 'Mengukur Panjang' },
+    { key: 'mtk_timbangan_berat', label: 'Timbangan Berat' },
+    { key: 'mtk_lama_belajar_2jam', label: 'Satuan Waktu' },
     { key: 'mtk_uang_3000', label: 'Uang Rupiah' },
-    { key: 'mtk_jam_0730', label: 'Membaca Jam' },
-    { key: 'mtk_panjang_12cm', label: 'Mengukur' },
   ],
   indonesia: [
-    { key: 'bi_mata', label: 'Anggota Tubuh' },
     { key: 'bi_sapa_guru_pagi', label: 'Sapaan Sopan' },
-    { key: 'bi_cuci_tangan', label: 'Kebersihan' },
-    { key: 'bi_membaca_buku', label: 'Membaca' },
+    { key: 'bi_cuci_tangan', label: 'Cuci Tangan' },
+    { key: 'bi_membaca_buku', label: 'Membaca Buku' },
+    { key: 'bi_senam', label: 'Senam Pagi' },
   ],
 };
 
@@ -71,6 +89,8 @@ export function StartView({
   onChangeStudentInfo,
   quizMode,
   onChangeQuizMode,
+  durationMinutes,
+  onChangeDurationMinutes,
   textScale,
   onChangeTextScale,
   highContrast,
@@ -78,8 +98,12 @@ export function StartView({
   onStartQuiz,
   onOpenTeacherGuide,
   hasInProgressSession,
+  savedAnsweredCount,
+  savedTotalQuestions,
+  savedRemainingSeconds,
   onResumeQuiz,
 }: StartViewProps) {
+  const [showSchedule, setShowSchedule] = useState(false);
   const examConfig = SUBJECT_EXAMS[subject];
   const previewItems = PREVIEW_BY_SUBJECT[subject];
 
@@ -101,22 +125,33 @@ export function StartView({
 
             <div className="my-6 h-px bg-slate-200/80" />
 
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-600">
-              <span className="font-semibold text-slate-900">
-                {examConfig.subjectName}
-              </span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span>{SCHOOL_INFO.examTitle}</span>
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span>{SCHOOL_INFO.academicYear}</span>
-              {examConfig.schedule && (
-                <>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
-                  <span className="font-semibold text-teal-800">{examConfig.schedule}</span>
-                </>
-              )}
-              <span aria-hidden="true" className="text-slate-300">·</span>
-              <span className="tabular-nums">{examConfig.examTime}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-slate-600">
+                <span className="font-semibold text-slate-900">
+                  {examConfig.subjectName}
+                </span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>{SCHOOL_INFO.examTitle}</span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>{SCHOOL_INFO.academicYear}</span>
+                {examConfig.schedule && (
+                  <>
+                    <span aria-hidden="true" className="text-slate-300">·</span>
+                    <span className="font-semibold text-teal-800">{examConfig.schedule}</span>
+                  </>
+                )}
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span className="tabular-nums">{examConfig.examTime}</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowSchedule(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-teal-800 transition-colors hover:bg-teal-50 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <CalendarDays className="h-3.5 w-3.5 shrink-0" />
+                Jadwal Lengkap (7–11 Des)
+              </button>
             </div>
 
             <p className="mt-4 text-base text-slate-600 leading-relaxed">
@@ -201,11 +236,20 @@ export function StartView({
           <div>
             {/* Subject Switcher */}
             <div>
-              <span className="block text-sm font-semibold text-slate-800">
-                Pilih Mata Pelajaran
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="block text-sm font-semibold text-slate-800">
+                  Pilih Mata Pelajaran
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowSchedule(true)}
+                  className="text-xs font-semibold text-teal-700 underline-offset-4 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Lihat jadwal ujian
+                </button>
+              </div>
               <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1.5">
-                {(['pkn', 'pai', 'matematika', 'indonesia'] as const).map((id) => {
+                {(['pai', 'pkn', 'indonesia', 'matematika'] as const).map((id) => {
                   const cfg = SUBJECT_EXAMS[id];
                   const active = subject === id;
                   return (
@@ -231,6 +275,9 @@ export function StartView({
                   );
                 })}
               </div>
+              <p className="mt-2 text-xs text-slate-500 leading-relaxed">
+                Mapel Rabu–Jumat (IPA, IPS, B. Inggris, IPAS, PJOK, ProgSus, Seni Budaya, B. Jawa, Keterampilan) akan menyusul sesuai jadwal.
+              </p>
             </div>
 
             <div className="mt-5">
@@ -358,8 +405,32 @@ export function StartView({
               </div>
             </div>
 
-            {/* Text Comfort Control */}
+            {/* Exam Timer Duration Control */}
             <div className="mt-4 flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5">
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                <Clock className="h-4 w-4 text-slate-500 shrink-0" />
+                <span>Durasi Timer Ujian</span>
+              </div>
+              <div className="flex items-center gap-1 rounded-lg bg-slate-200/70 p-1">
+                {[45, 60, 90].map((mins) => (
+                  <button
+                    key={mins}
+                    type="button"
+                    onClick={() => onChangeDurationMinutes(mins)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums cursor-pointer ${
+                      durationMinutes === mins
+                        ? 'bg-white text-slate-900 shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {mins} mnt
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Text Comfort Control */}
+            <div className="mt-3 flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5">
               <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
                 <Type className="h-4 w-4 text-slate-500 shrink-0" />
                 <span>Ukuran Teks Soal</span>
@@ -431,6 +502,13 @@ export function StartView({
           <div className="mt-6 space-y-2.5">
             {hasInProgressSession ? (
               <>
+                <div className="rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-2.5 text-xs text-teal-950">
+                  <span className="font-bold">Progres tersimpan otomatis:</span>{' '}
+                  <span className="tabular-nums">
+                    {savedAnsweredCount}/{savedTotalQuestions} soal terjawab · Sisa waktu{' '}
+                    {formatRemainingTime(savedRemainingSeconds)}
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={onResumeQuiz}
@@ -460,6 +538,112 @@ export function StartView({
           </div>
         </section>
       </div>
+
+      {showSchedule && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="official-schedule-title"
+        >
+          <div className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-6 py-4">
+              <div>
+                <h2
+                  id="official-schedule-title"
+                  className="font-display text-lg font-bold text-slate-900"
+                >
+                  Jadwal {SCHOOL_INFO.examTitle} ({SCHOOL_INFO.academicYear})
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-500">
+                  {SCHOOL_INFO.schoolName} · Klik mapel yang tersedia untuk langsung memilih.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowSchedule(false)}
+                aria-label="Tutup jadwal ujian"
+                className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto px-6 py-5 space-y-4">
+              {OFFICIAL_EXAM_SCHEDULE.map((day) => (
+                <div
+                  key={day.dayNumber}
+                  className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                >
+                  <div className="border-b border-slate-200 bg-slate-50 px-4 py-2.5 flex items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-slate-900">
+                      Hari ke-{day.dayNumber} · {day.dateLabel}
+                    </span>
+                    <span className="text-xs font-medium text-slate-500 tabular-nums">
+                      {day.items.length} Mapel
+                    </span>
+                  </div>
+                  <div className="divide-y divide-slate-100">
+                    {day.items.map((item, idx) => {
+                      const isAvailable = item.status === 'available' && item.subjectId;
+                      const isSelected = item.subjectId === subject;
+                      return (
+                        <div
+                          key={`${day.dayNumber}-${idx}`}
+                          className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${
+                            isSelected ? 'bg-teal-50/70' : ''
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-slate-900">
+                              {item.name}
+                            </p>
+                            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+                              {item.time} · {item.classes}
+                            </p>
+                          </div>
+                          <div className="shrink-0">
+                            {isAvailable && item.subjectId ? (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onChangeSubject(item.subjectId!);
+                                  setShowSchedule(false);
+                                }}
+                                className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap cursor-pointer ${
+                                  isSelected
+                                    ? 'border-teal-700 bg-teal-700 text-white'
+                                    : 'border-teal-700 bg-white text-teal-800 hover:bg-teal-50'
+                                }`}
+                              >
+                                {isSelected ? 'Sedang Dipilih' : 'Pilih Mapel'}
+                              </button>
+                            ) : (
+                              <span className="inline-block rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-500 whitespace-nowrap">
+                                Menyusul
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-end border-t border-slate-200 bg-slate-50 px-6 py-3">
+              <button
+                type="button"
+                onClick={() => setShowSchedule(false)}
+                className="rounded-xl bg-teal-700 px-5 py-2 text-sm font-bold text-white hover:bg-teal-800 cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

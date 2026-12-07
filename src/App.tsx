@@ -11,6 +11,13 @@ import { QuizMode, StartView, StudentInfo, TextScale } from './components/StartV
 import { QuizWorkspace } from './components/QuizWorkspace';
 import { ResultsView } from './components/ResultsView';
 import { TeacherPanel } from './components/TeacherPanel';
+import {
+  PersistedQuizStore,
+  SavedSubjectSession,
+  createFreshSubjectSession,
+  loadPersistedQuizStore,
+  savePersistedQuizStore,
+} from './utils/sessionStorage';
 
 type AppScreen = 'start' | 'quiz' | 'result' | 'teacher';
 
@@ -37,35 +44,43 @@ function loadHighContrast(): boolean {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState<AppScreen>('start');
-  const [subject, setSubject] = useState<SubjectId>('pkn');
-  const [studentInfo, setStudentInfo] = useState<StudentInfo>({
-    name: '',
-    absen: '',
-    kelas: '',
-  });
-  const [quizMode, setQuizMode] = useState<QuizMode>('exam');
-  const [textScale, setTextScale] = useState<TextScale>('normal');
+  const [store, setStore] = useState<PersistedQuizStore>(loadPersistedQuizStore);
+  const [screen, setScreen] = useState<AppScreen>(() => store.activeScreen);
   const [highContrast, setHighContrast] = useState<boolean>(loadHighContrast);
+  const [headerConfirmOpen, setHeaderConfirmOpen] = useState(false);
+  const [overrides, setOverrides] = useState<TeacherOverridesMap>(loadTeacherOverrides);
 
+  const { subject, studentInfo, quizMode, textScale, durationMinutes, sessions } = store;
   const examConfig = SUBJECT_EXAMS[subject];
   const mcQuestions = examConfig.mcQuestions;
   const essayQuestions = examConfig.essayQuestions;
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [mcAnswers, setMcAnswers] = useState<Array<number | null>>(
-    () => new Array(SUBJECT_EXAMS.pkn.mcQuestions.length).fill(null)
-  );
-  const [essayAnswers, setEssayAnswers] = useState<string[]>(
-    () => new Array(SUBJECT_EXAMS.pkn.essayQuestions.length).fill('')
-  );
-  const [flaggedIndices, setFlaggedIndices] = useState<Set<number>>(() => new Set());
-  const [hasCompleted, setHasCompleted] = useState(false);
-  const [completedAt, setCompletedAt] = useState<Date>(() => new Date());
-  const [headerConfirmOpen, setHeaderConfirmOpen] = useState(false);
+  const currentSession: SavedSubjectSession =
+    sessions[subject] ?? createFreshSubjectSession(subject, durationMinutes, false);
 
-  const [overrides, setOverrides] = useState<TeacherOverridesMap>(loadTeacherOverrides);
+  const flaggedSet = new Set(currentSession.flaggedIndices);
 
+  const totalQuestions = mcQuestions.length + essayQuestions.length;
+  const answeredCount =
+    currentSession.mcAnswers.filter((a) => a !== null).length +
+    currentSession.essayAnswers.filter((a) => a.trim().length > 0).length;
+  const unansweredCount = totalQuestions - answeredCount;
+  const hasInProgressSession =
+    !currentSession.hasCompleted &&
+    (answeredCount > 0 ||
+      (currentSession.started &&
+        currentSession.remainingSeconds < currentSession.durationSeconds));
+
+  // Persist entire quiz store automatically on every progress/timer update
+  useEffect(() => {
+    const nextToSave: PersistedQuizStore = {
+      ...store,
+      activeScreen: screen === 'teacher' ? store.activeScreen : screen,
+    };
+    savePersistedQuizStore(nextToSave);
+  }, [store, screen]);
+
+  // Persist teacher overrides
   useEffect(() => {
     try {
       window.localStorage.setItem(OVERRIDES_STORAGE_KEY, JSON.stringify(overrides));
@@ -74,6 +89,7 @@ export default function App() {
     }
   }, [overrides]);
 
+  // Persist High Contrast preference
   useEffect(() => {
     document.documentElement.classList.toggle('high-contrast', highContrast);
     try {
@@ -83,67 +99,200 @@ export default function App() {
     }
   }, [highContrast]);
 
-  const handleChangeSubject = (nextSubject: SubjectId) => {
-    if (nextSubject === subject) return;
-    const nextCfg = SUBJECT_EXAMS[nextSubject];
-    setSubject(nextSubject);
-    setMcAnswers(new Array(nextCfg.mcQuestions.length).fill(null));
-    setEssayAnswers(new Array(nextCfg.essayQuestions.length).fill(''));
-    setFlaggedIndices(new Set());
-    setCurrentIndex(0);
-    setHasCompleted(false);
+  // Live 1-second exam countdown timer while actively taking the quiz
+  useEffect(() => {
+    if (screen !== 'quiz' || currentSession.hasCompleted) return;
+
+    const timerId = window.setInterval(() => {
+      let didExpire = false;
+      setStore((prev) => {
+        const activeSubj = prev.subject;
+        const existing =
+          prev.sessions[activeSubj] ??
+          createFreshSubjectSession(activeSubj, prev.durationMinutes, true);
+        if (existing.hasCompleted) return prev;
+
+        if (existing.remainingSeconds <= 1) {
+          didExpire = true;
+          return {
+            ...prev,
+            activeScreen: 'result',
+            sessions: {
+              ...prev.sessions,
+              [activeSubj]: {
+                ...existing,
+                remainingSeconds: 0,
+                hasCompleted: true,
+                timedOut: true,
+                completedAt: new Date().toISOString(),
+                updatedAt: Date.now(),
+              },
+            },
+          };
+        }
+
+        return {
+          ...prev,
+          sessions: {
+            ...prev.sessions,
+            [activeSubj]: {
+              ...existing,
+              started: true,
+              remainingSeconds: existing.remainingSeconds - 1,
+              updatedAt: Date.now(),
+            },
+          },
+        };
+      });
+
+      if (didExpire) {
+        setHeaderConfirmOpen(false);
+        setScreen('result');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 1000);
+
+    return () => window.clearInterval(timerId);
+  }, [screen, subject, currentSession.hasCompleted]);
+
+  const updateCurrentSession = (
+    updater: (prev: SavedSubjectSession) => SavedSubjectSession
+  ) => {
+    setStore((prev) => {
+      const subj = prev.subject;
+      const base =
+        prev.sessions[subj] ??
+        createFreshSubjectSession(subj, prev.durationMinutes, true);
+      return {
+        ...prev,
+        sessions: {
+          ...prev.sessions,
+          [subj]: updater(base),
+        },
+      };
+    });
   };
 
-  const totalQuestions = mcQuestions.length + essayQuestions.length;
-  const answeredCount =
-    mcAnswers.filter((a) => a !== null).length +
-    essayAnswers.filter((a) => a.trim().length > 0).length;
-  const unansweredCount = totalQuestions - answeredCount;
-  const hasInProgressSession = answeredCount > 0 && !hasCompleted;
+  const handleChangeSubject = (nextSubject: SubjectId) => {
+    if (nextSubject === subject) return;
+    setStore((prev) => ({
+      ...prev,
+      subject: nextSubject,
+    }));
+  };
+
+  const handleChangeStudentInfo = (next: StudentInfo) => {
+    setStore((prev) => ({ ...prev, studentInfo: next }));
+  };
+
+  const handleChangeQuizMode = (nextMode: QuizMode) => {
+    setStore((prev) => ({ ...prev, quizMode: nextMode }));
+  };
+
+  const handleChangeTextScale = (nextScale: TextScale) => {
+    setStore((prev) => ({ ...prev, textScale: nextScale }));
+  };
+
+  const handleChangeDurationMinutes = (nextDuration: number) => {
+    setStore((prev) => {
+      const subj = prev.subject;
+      const existing = prev.sessions[subj];
+      const nextSessions = { ...prev.sessions };
+      // If session hasn't started yet, keep its countdown aligned with the chosen duration
+      if (!existing || (!existing.started && !existing.hasCompleted)) {
+        nextSessions[subj] = createFreshSubjectSession(subj, nextDuration, false);
+      }
+      return {
+        ...prev,
+        durationMinutes: nextDuration,
+        sessions: nextSessions,
+      };
+    });
+  };
 
   const startFreshQuiz = () => {
-    setMcAnswers(new Array(mcQuestions.length).fill(null));
-    setEssayAnswers(new Array(essayQuestions.length).fill(''));
-    setFlaggedIndices(new Set());
-    setCurrentIndex(0);
-    setHasCompleted(false);
+    setStore((prev) => ({
+      ...prev,
+      activeScreen: 'quiz',
+      sessions: {
+        ...prev.sessions,
+        [prev.subject]: createFreshSubjectSession(
+          prev.subject,
+          prev.durationMinutes,
+          true
+        ),
+      },
+    }));
     setScreen('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const resumeQuiz = () => {
+    updateCurrentSession((prev) => ({
+      ...prev,
+      started: true,
+      hasCompleted: false,
+      updatedAt: Date.now(),
+    }));
     setScreen('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleChangeIndex = (index: number) => {
+    updateCurrentSession((prev) => ({
+      ...prev,
+      currentIndex: index,
+      updatedAt: Date.now(),
+    }));
+  };
+
   const handleSelectMCAnswer = (mcIdx: number, optionIdx: number) => {
-    setMcAnswers((prev) => {
-      const next = [...prev];
-      next[mcIdx] = optionIdx;
-      return next;
+    updateCurrentSession((prev) => {
+      const nextMc = [...prev.mcAnswers];
+      nextMc[mcIdx] = optionIdx;
+      return {
+        ...prev,
+        started: true,
+        mcAnswers: nextMc,
+        updatedAt: Date.now(),
+      };
     });
   };
 
   const handleChangeEssayAnswer = (essayIdx: number, value: string) => {
-    setEssayAnswers((prev) => {
-      const next = [...prev];
-      next[essayIdx] = value;
-      return next;
+    updateCurrentSession((prev) => {
+      const nextEssay = [...prev.essayAnswers];
+      nextEssay[essayIdx] = value;
+      return {
+        ...prev,
+        started: true,
+        essayAnswers: nextEssay,
+        updatedAt: Date.now(),
+      };
     });
   };
 
   const handleToggleFlag = (index: number) => {
-    setFlaggedIndices((prev) => {
-      const next = new Set(prev);
+    updateCurrentSession((prev) => {
+      const next = new Set(prev.flaggedIndices);
       if (next.has(index)) next.delete(index);
       else next.add(index);
-      return next;
+      return {
+        ...prev,
+        flaggedIndices: Array.from(next),
+        updatedAt: Date.now(),
+      };
     });
   };
 
-  const completeQuizNow = () => {
-    setCompletedAt(new Date());
-    setHasCompleted(true);
+  const completeQuizNow = (timedOut = false) => {
+    updateCurrentSession((prev) => ({
+      ...prev,
+      hasCompleted: true,
+      timedOut,
+      completedAt: new Date().toISOString(),
+      updatedAt: Date.now(),
+    }));
     setHeaderConfirmOpen(false);
     setScreen('result');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -153,7 +302,7 @@ export default function App() {
     if (unansweredCount > 0) {
       setHeaderConfirmOpen(true);
     } else {
-      completeQuizNow();
+      completeQuizNow(false);
     }
   };
 
@@ -202,6 +351,10 @@ export default function App() {
           ? 'Lanjutkan Kuis'
           : `Mulai Kuis ${examConfig.shortLabel}`;
 
+  const completedAtDate = currentSession.completedAt
+    ? new Date(currentSession.completedAt)
+    : new Date();
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       {/* Clean 3-Zone Top Bar */}
@@ -230,7 +383,13 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setScreen('quiz')}
+              onClick={() => {
+                if (!currentSession.started) {
+                  resumeQuiz();
+                } else {
+                  setScreen('quiz');
+                }
+              }}
               className={`whitespace-nowrap shrink-0 underline-offset-4 transition-colors hover:text-slate-900 hover:underline cursor-pointer ${
                 screen === 'quiz' ? 'font-semibold text-teal-800 underline' : ''
               }`}
@@ -240,7 +399,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                if (hasCompleted) {
+                if (currentSession.hasCompleted) {
                   setScreen('result');
                 } else {
                   handleHeaderFinish();
@@ -289,7 +448,13 @@ export default function App() {
           </button>
           <button
             type="button"
-            onClick={() => setScreen('quiz')}
+            onClick={() => {
+              if (!currentSession.started) {
+                resumeQuiz();
+              } else {
+                setScreen('quiz');
+              }
+            }}
             className={`whitespace-nowrap shrink-0 cursor-pointer ${
               screen === 'quiz' ? 'font-bold text-teal-800' : ''
             }`}
@@ -298,7 +463,9 @@ export default function App() {
           </button>
           <button
             type="button"
-            onClick={() => (hasCompleted ? setScreen('result') : handleHeaderFinish())}
+            onClick={() =>
+              currentSession.hasCompleted ? setScreen('result') : handleHeaderFinish()
+            }
             className={`whitespace-nowrap shrink-0 cursor-pointer ${
               screen === 'result' ? 'font-bold text-teal-800' : ''
             }`}
@@ -324,16 +491,21 @@ export default function App() {
             subject={subject}
             onChangeSubject={handleChangeSubject}
             studentInfo={studentInfo}
-            onChangeStudentInfo={setStudentInfo}
+            onChangeStudentInfo={handleChangeStudentInfo}
             quizMode={quizMode}
-            onChangeQuizMode={setQuizMode}
+            onChangeQuizMode={handleChangeQuizMode}
+            durationMinutes={durationMinutes}
+            onChangeDurationMinutes={handleChangeDurationMinutes}
             textScale={textScale}
-            onChangeTextScale={setTextScale}
+            onChangeTextScale={handleChangeTextScale}
             highContrast={highContrast}
             onChangeHighContrast={setHighContrast}
             onStartQuiz={startFreshQuiz}
             onOpenTeacherGuide={() => setScreen('teacher')}
             hasInProgressSession={hasInProgressSession}
+            savedAnsweredCount={answeredCount}
+            savedTotalQuestions={totalQuestions}
+            savedRemainingSeconds={currentSession.remainingSeconds}
             onResumeQuiz={resumeQuiz}
           />
         )}
@@ -347,18 +519,19 @@ export default function App() {
             studentInfo={studentInfo}
             quizMode={quizMode}
             textScale={textScale}
-            onChangeTextScale={setTextScale}
+            onChangeTextScale={handleChangeTextScale}
             highContrast={highContrast}
             onChangeHighContrast={setHighContrast}
-            currentIndex={currentIndex}
-            onChangeIndex={setCurrentIndex}
-            mcAnswers={mcAnswers}
+            currentIndex={currentSession.currentIndex}
+            onChangeIndex={handleChangeIndex}
+            mcAnswers={currentSession.mcAnswers}
             onSelectMCAnswer={handleSelectMCAnswer}
-            essayAnswers={essayAnswers}
+            essayAnswers={currentSession.essayAnswers}
             onChangeEssayAnswer={handleChangeEssayAnswer}
-            flaggedIndices={flaggedIndices}
+            flaggedIndices={flaggedSet}
             onToggleFlag={handleToggleFlag}
-            onFinishQuiz={completeQuizNow}
+            remainingSeconds={currentSession.remainingSeconds}
+            onFinishQuiz={() => completeQuizNow(false)}
           />
         )}
 
@@ -370,11 +543,17 @@ export default function App() {
             essayQuestions={essayQuestions}
             overrides={overrides}
             studentInfo={studentInfo}
-            mcAnswers={mcAnswers}
-            essayAnswers={essayAnswers}
-            completedAt={completedAt}
+            mcAnswers={currentSession.mcAnswers}
+            essayAnswers={currentSession.essayAnswers}
+            completedAt={completedAtDate}
+            timedOut={currentSession.timedOut}
+            highContrast={highContrast}
             onRestartQuiz={() => {
-              setHasCompleted(false);
+              updateCurrentSession((prev) => ({
+                ...prev,
+                hasCompleted: false,
+                timedOut: false,
+              }));
               setScreen('start');
             }}
           />
@@ -444,7 +623,7 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={completeQuizNow}
+                onClick={() => completeQuizNow(false)}
                 className="rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800 whitespace-nowrap cursor-pointer"
               >
                 Lihat Nilai Sekarang
