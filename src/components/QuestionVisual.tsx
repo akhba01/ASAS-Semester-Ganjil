@@ -1,7 +1,11 @@
 import { useState } from 'react';
 import { GENERATED_IMAGES, VisualKey } from '../data/questions';
 import { INDONESIA_SVG_CAPTIONS, renderIndonesiaSvg } from './IndonesiaIllustrations';
+import { INGRIS_BINA_JAWA_SVG_CAPTIONS, renderInggrisBinaJawaSvg } from './InggrisBinaJawaIllustrations';
+import { IPA_IPS_SVG_CAPTIONS, renderIpaIpsSvg } from './IpaIpsIllustrations';
 import { MATH_SVG_CAPTIONS, renderMathSvg } from './MathIllustrations';
+import { MENJAHIT_SVG_CAPTIONS, renderMenjahitSvg } from './MenjahitIllustrations';
+import { SBK_PJOK_SVG_CAPTIONS, renderSbkPjokSvg } from './SbkPjokIllustrations';
 
 interface QuestionVisualProps {
   visual?: VisualKey;
@@ -23,6 +27,18 @@ export function BespokeSvgIllustration({
 
   const indonesiaSvg = renderIndonesiaSvg(visual, className);
   if (indonesiaSvg) return <>{indonesiaSvg}</>;
+
+  const ipaIpsSvg = renderIpaIpsSvg(visual, className);
+  if (ipaIpsSvg) return <>{ipaIpsSvg}</>;
+
+  const inggrisBinaJawaSvg = renderInggrisBinaJawaSvg(visual, className);
+  if (inggrisBinaJawaSvg) return <>{inggrisBinaJawaSvg}</>;
+
+  const sbkPjokSvg = renderSbkPjokSvg(visual, className);
+  if (sbkPjokSvg) return <>{sbkPjokSvg}</>;
+
+  const menjahitSvg = renderMenjahitSvg(visual, className);
+  if (menjahitSvg) return <>{menjahitSvg}</>;
 
   switch (visual) {
     case 'masjid':
@@ -1112,6 +1128,10 @@ const SVG_CAPTIONS: Partial<Record<VisualKey, string>> = {
   berdoa_mulai: 'Berdoa sebelum memulai kegiatan',
   ...MATH_SVG_CAPTIONS,
   ...INDONESIA_SVG_CAPTIONS,
+  ...IPA_IPS_SVG_CAPTIONS,
+  ...INGRIS_BINA_JAWA_SVG_CAPTIONS,
+  ...SBK_PJOK_SVG_CAPTIONS,
+  ...MENJAHIT_SVG_CAPTIONS,
 };
 
 export function QuestionVisual({

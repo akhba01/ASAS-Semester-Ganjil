@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import {
   SCHOOL_INFO,
@@ -18,8 +18,19 @@ import {
   loadPersistedQuizStore,
   savePersistedQuizStore,
 } from './utils/sessionStorage';
+import {
+  buildExamResultRecord,
+  buildWsUrl,
+  checkServerAvailable,
+  fetchServerOverrides,
+  flushPendingSubmissions,
+  getOrCreateClientId,
+  saveServerOverrides,
+  submitExamResultWithRetry,
+} from './services/liveExamClient';
 
 type AppScreen = 'start' | 'quiz' | 'result' | 'teacher';
+export type ResultSyncState = 'none' | 'syncing' | 'synced' | 'queued';
 
 const OVERRIDES_STORAGE_KEY = 'slb_quiz_teacher_overrides_v2';
 const HIGH_CONTRAST_STORAGE_KEY = 'slb_quiz_high_contrast_v1';
@@ -49,6 +60,12 @@ export default function App() {
   const [highContrast, setHighContrast] = useState<boolean>(loadHighContrast);
   const [headerConfirmOpen, setHeaderConfirmOpen] = useState(false);
   const [overrides, setOverrides] = useState<TeacherOverridesMap>(loadTeacherOverrides);
+  const [clientId] = useState<string>(getOrCreateClientId);
+  const [serverAvailable, setServerAvailable] = useState<boolean>(false);
+  const [resultSyncMap, setResultSyncMap] = useState<Record<string, ResultSyncState>>({});
+
+  const submittedIdsRef = useRef<Set<string>>(new Set());
+  const studentWsRef = useRef<WebSocket | null>(null);
 
   const { subject, studentInfo, quizMode, textScale, durationMinutes, sessions } = store;
   const examConfig = SUBJECT_EXAMS[subject];
@@ -70,6 +87,33 @@ export default function App() {
     (answeredCount > 0 ||
       (currentSession.started &&
         currentSession.remainingSeconds < currentSession.durationSeconds));
+
+  // Detect local WiFi LAN server on mount, flush queued submissions, and sync verified overrides
+  useEffect(() => {
+    let active = true;
+    const initServerSync = async () => {
+      const ok = await checkServerAvailable();
+      if (!active) return;
+      setServerAvailable(ok);
+      if (ok) {
+        await flushPendingSubmissions();
+        const remoteOverrides = await fetchServerOverrides();
+        if (active && remoteOverrides && Object.keys(remoteOverrides).length > 0) {
+          setOverrides((prev) => ({ ...remoteOverrides, ...prev }));
+        }
+      }
+    };
+    void initServerSync();
+
+    const onOnline = () => {
+      void initServerSync();
+    };
+    window.addEventListener('online', onOnline);
+    return () => {
+      active = false;
+      window.removeEventListener('online', onOnline);
+    };
+  }, []);
 
   // Persist entire quiz store automatically on every progress/timer update
   useEffect(() => {
@@ -98,6 +142,165 @@ export default function App() {
       // ignore
     }
   }, [highContrast]);
+
+  // Maintain student WebSocket connection while actively taking an exam on the WiFi LAN
+  const sendLiveProgress = useCallback(
+    (ws: WebSocket | null) => {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(
+        JSON.stringify({
+          type: 'student:progress',
+          payload: {
+            clientId,
+            studentName: studentInfo.name.trim() || 'Peserta Siswa',
+            absen: studentInfo.absen.trim() || '-',
+            kelas: studentInfo.kelas.trim() || '-',
+            subject,
+            subjectShort: examConfig.shortLabel,
+            quizMode,
+            answeredCount,
+            totalQuestions,
+            remainingSeconds: currentSession.remainingSeconds,
+            status: currentSession.hasCompleted ? 'completed' : 'in_progress',
+          },
+        })
+      );
+    },
+    [
+      clientId,
+      studentInfo.name,
+      studentInfo.absen,
+      studentInfo.kelas,
+      subject,
+      examConfig.shortLabel,
+      quizMode,
+      answeredCount,
+      totalQuestions,
+      currentSession.remainingSeconds,
+      currentSession.hasCompleted,
+    ]
+  );
+
+  const latestSendProgressRef = useRef(sendLiveProgress);
+  useEffect(() => {
+    latestSendProgressRef.current = sendLiveProgress;
+  }, [sendLiveProgress]);
+
+  useEffect(() => {
+    if (!serverAvailable || screen !== 'quiz') {
+      if (studentWsRef.current) {
+        studentWsRef.current.close();
+        studentWsRef.current = null;
+      }
+      return;
+    }
+
+    let closedByEffect = false;
+    let reconnectTimer: number | null = null;
+    let attempt = 0;
+
+    const connect = () => {
+      if (closedByEffect) return;
+      const ws = new WebSocket(buildWsUrl({ role: 'student', clientId }));
+      studentWsRef.current = ws;
+
+      ws.onopen = () => {
+        attempt = 0;
+        latestSendProgressRef.current(ws);
+      };
+
+      ws.onclose = () => {
+        if (studentWsRef.current === ws) {
+          studentWsRef.current = null;
+        }
+        if (!closedByEffect) {
+          const delay = Math.min(15000, 2000 * Math.pow(1.5, attempt));
+          attempt += 1;
+          reconnectTimer = window.setTimeout(connect, delay);
+        }
+      };
+
+      ws.onerror = () => {
+        // handled cleanly by onclose reconnect
+      };
+    };
+
+    connect();
+
+    return () => {
+      closedByEffect = true;
+      if (reconnectTimer !== null) window.clearTimeout(reconnectTimer);
+      if (studentWsRef.current) {
+        studentWsRef.current.close();
+        studentWsRef.current = null;
+      }
+    };
+  }, [serverAvailable, screen, clientId]);
+
+  // Send progress immediately when answeredCount, subject, or student info changes
+  useEffect(() => {
+    if (screen === 'quiz') {
+      sendLiveProgress(studentWsRef.current);
+    }
+  }, [screen, answeredCount, subject, studentInfo.name, studentInfo.absen, studentInfo.kelas, sendLiveProgress]);
+
+  // Periodic 5-second timer heartbeat while student is taking the exam
+  useEffect(() => {
+    if (!serverAvailable || screen !== 'quiz' || currentSession.hasCompleted) return;
+    const interval = window.setInterval(() => {
+      latestSendProgressRef.current(studentWsRef.current);
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, [serverAvailable, screen, currentSession.hasCompleted]);
+
+  // Auto-submit completed exam results to the teacher's laptop server without manual saving
+  useEffect(() => {
+    if (!currentSession.hasCompleted || !currentSession.completedAt) return;
+    const submissionId = `${clientId}_${subject}_${currentSession.completedAt}`;
+    if (submittedIdsRef.current.has(submissionId)) return;
+    submittedIdsRef.current.add(submissionId);
+
+    const record = buildExamResultRecord({
+      submissionId,
+      clientId,
+      subject,
+      quizMode,
+      mcQuestions,
+      essayQuestions,
+      overrides,
+      studentInfo,
+      mcAnswers: currentSession.mcAnswers,
+      essayAnswers: currentSession.essayAnswers,
+      completedAt: new Date(currentSession.completedAt),
+      timedOut: currentSession.timedOut,
+    });
+
+    setResultSyncMap((prev) => ({ ...prev, [submissionId]: 'syncing' }));
+
+    void submitExamResultWithRetry(record).then((synced) => {
+      setResultSyncMap((prev) => ({
+        ...prev,
+        [submissionId]: synced ? 'synced' : serverAvailable ? 'queued' : 'none',
+      }));
+      if (synced) {
+        setServerAvailable(true);
+      }
+    });
+  }, [
+    currentSession.hasCompleted,
+    currentSession.completedAt,
+    currentSession.mcAnswers,
+    currentSession.essayAnswers,
+    currentSession.timedOut,
+    clientId,
+    subject,
+    quizMode,
+    mcQuestions,
+    essayQuestions,
+    overrides,
+    studentInfo,
+    serverAvailable,
+  ]);
 
   // Live 1-second exam countdown timer while actively taking the quiz
   useEffect(() => {
@@ -322,12 +525,18 @@ export default function App() {
           next[questionId] = cleaned;
         }
       }
+      if (serverAvailable) {
+        void saveServerOverrides(next);
+      }
       return next;
     });
   };
 
   const handleResetAllOverrides = () => {
     setOverrides({});
+    if (serverAvailable) {
+      void saveServerOverrides({});
+    }
   };
 
   const handlePrimaryHeaderAction = () => {
@@ -354,6 +563,12 @@ export default function App() {
   const completedAtDate = currentSession.completedAt
     ? new Date(currentSession.completedAt)
     : new Date();
+  const currentSubmissionId = currentSession.completedAt
+    ? `${clientId}_${subject}_${currentSession.completedAt}`
+    : '';
+  const currentSyncState: ResultSyncState = currentSubmissionId
+    ? resultSyncMap[currentSubmissionId] ?? 'none'
+    : 'none';
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
@@ -418,7 +633,7 @@ export default function App() {
                 screen === 'teacher' ? 'font-semibold text-teal-800 underline' : ''
               }`}
             >
-              Panduan Guru
+              Panel Guru
             </button>
           </nav>
 
@@ -479,7 +694,7 @@ export default function App() {
               screen === 'teacher' ? 'font-bold text-teal-800' : ''
             }`}
           >
-            Panduan Guru
+            Panel Guru
           </button>
         </nav>
       </header>
@@ -548,6 +763,7 @@ export default function App() {
             completedAt={completedAtDate}
             timedOut={currentSession.timedOut}
             highContrast={highContrast}
+            syncState={currentSyncState}
             onRestartQuiz={() => {
               updateCurrentSession((prev) => ({
                 ...prev,
@@ -569,6 +785,7 @@ export default function App() {
             onUpdateOverride={handleUpdateOverride}
             onResetAllOverrides={handleResetAllOverrides}
             onBackToStart={() => setScreen('start')}
+            serverAvailable={serverAvailable}
           />
         )}
       </div>

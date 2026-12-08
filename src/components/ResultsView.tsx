@@ -34,6 +34,7 @@ interface ResultsViewProps {
   completedAt: Date;
   timedOut?: boolean;
   highContrast?: boolean;
+  syncState?: 'none' | 'syncing' | 'synced' | 'queued';
   onRestartQuiz: () => void;
 }
 
@@ -69,6 +70,7 @@ export function ResultsView({
   completedAt,
   timedOut = false,
   highContrast = false,
+  syncState = 'none',
   onRestartQuiz,
 }: ResultsViewProps) {
   const [filter, setFilter] = useState<ReviewFilter>('all');
@@ -113,7 +115,13 @@ export function ResultsView({
 
   const mcRight = mcResults.filter((r) => r.isCorrect).length;
   const essayRight = essayResults.filter((r) => r.isCorrect).length;
-  const finalScore = Math.round(mcRight * 2 + essayRight * 6);
+  const mcPoints = Math.round(
+    (mcRight / mcQuestions.length) * examConfig.mcTotalPoints
+  );
+  const essayPoints = Math.round(
+    (essayRight / essayQuestions.length) * examConfig.essayTotalPoints
+  );
+  const finalScore = mcPoints + essayPoints;
   const gradeInfo = getGradeDetails(finalScore);
 
   const allItems = [...mcResults, ...essayResults];
@@ -149,8 +157,10 @@ export function ResultsView({
       completedAtText: formattedDate,
       mcRight,
       mcTotal: mcQuestions.length,
+      mcPoints,
       essayRight,
       essayTotal: essayQuestions.length,
+      essayPoints,
       finalScore,
       gradeLabel,
       items: allItems,
@@ -276,15 +286,17 @@ export function ResultsView({
                 <dd className="mt-1 font-display text-lg font-bold text-slate-900 tabular-nums">
                   {mcRight} / {mcQuestions.length}
                 </dd>
-                <p className="text-xs text-slate-500 tabular-nums">{mcRight * 2} poin</p>
+                <p className="text-xs text-slate-500 tabular-nums">{mcPoints} poin</p>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Isian Singkat</dt>
+                <dt className="text-xs text-slate-500">
+                  {subject === 'inggris' ? 'Essay / Isian' : 'Isian Singkat'}
+                </dt>
                 <dd className="mt-1 font-display text-lg font-bold text-slate-900 tabular-nums">
                   {essayRight} / {essayQuestions.length}
                 </dd>
                 <p className="text-xs text-slate-500 tabular-nums">
-                  {essayRight * 6} poin
+                  {essayPoints} poin
                 </p>
               </div>
               <div>
@@ -360,6 +372,30 @@ export function ResultsView({
             ))}
           </div>
         </div>
+
+        {syncState === 'synced' && (
+          <div
+            role="status"
+            className="no-print mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-900"
+          >
+            <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" />
+            <span>
+              Nilai ujian sudah otomatis terkirim dan tersimpan di komputer guru.
+            </span>
+          </div>
+        )}
+
+        {syncState === 'queued' && (
+          <div
+            role="status"
+            className="no-print mt-4 flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs font-medium text-amber-900"
+          >
+            <AlertCircle className="h-4 w-4 text-amber-700 shrink-0" />
+            <span>
+              Nilai tersimpan di komputer ini dan akan dikirim otomatis saat WiFi tersambung ke laptop guru.
+            </span>
+          </div>
+        )}
 
         {printNotice && (
           <div

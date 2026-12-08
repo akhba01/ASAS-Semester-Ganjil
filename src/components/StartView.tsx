@@ -80,6 +80,54 @@ const PREVIEW_BY_SUBJECT: Record<
     { key: 'bi_membaca_buku', label: 'Membaca Buku' },
     { key: 'bi_senam', label: 'Senam Pagi' },
   ],
+  ipa: [
+    { key: 'ipa_pantai', label: 'Kenampakan Pantai' },
+    { key: 'ipa_gunung', label: 'Pegunungan' },
+    { key: 'ipa_pelangi', label: 'Pelangi' },
+    { key: 'ipa_kuda', label: 'Hewan Sekitar' },
+  ],
+  ips: [
+    { key: 'ips_keluarga_inti', label: 'Keluarga' },
+    { key: 'ips_rumah', label: 'Lingkungan Rumah' },
+    { key: 'ips_suasana_desa', label: 'Suasana Desa' },
+    { key: 'ips_reog', label: 'Budaya Nusantara' },
+  ],
+  inggris: [
+    { key: 'en_num_5', label: 'Numbers 1–10' },
+    { key: 'en_cat', label: 'Animals' },
+    { key: 'en_banana', label: 'Fruits' },
+    { key: 'en_carrot', label: 'Vegetables' },
+  ],
+  binadiri: [
+    { key: 'bd_mandi', label: 'Kebersihan Diri' },
+    { key: 'bd_rapikan_kasur', label: 'Merapikan Kasur' },
+    { key: 'bd_cuci_baju', label: 'Mencuci Baju' },
+    { key: 'bd_piring_sendok', label: 'Alat Makan' },
+  ],
+  jawa: [
+    { key: 'jw_gundul_pacul', label: 'Tembang Dolanan' },
+    { key: 'jw_bebek', label: 'Arane Kewan' },
+    { key: 'jw_angka_4', label: 'Wilangan Jawa' },
+    { key: 'jw_topi', label: 'Sandhangan' },
+  ],
+  pjok: [
+    { key: 'pjok_basket', label: 'Bola Basket' },
+    { key: 'pjok_sepak_bola', label: 'Sepak Bola' },
+    { key: 'pjok_tenis_meja', label: 'Tenis Meja' },
+    { key: 'pjok_engklek', label: 'Permainan Engklek' },
+  ],
+  senibudaya: [
+    { key: 'sbk_lukisan', label: 'Karya Lukisan' },
+    { key: 'sbk_vas_bunga', label: 'Vas Bunga' },
+    { key: 'sbk_angklung', label: 'Alat Musik' },
+    { key: 'sbk_origami', label: 'Karya Origami' },
+  ],
+  keterampilan: [
+    { key: 'mjh_jarum_jahit', label: 'Jarum & Benang' },
+    { key: 'mjh_gunting_kain', label: 'Gunting Kain' },
+    { key: 'mjh_mesin_jahit', label: 'Mesin Jahit' },
+    { key: 'mjh_kancing', label: 'Kancing & Pola' },
+  ],
 };
 
 export function StartView({
@@ -165,14 +213,20 @@ export function StartView({
                 <dd className="mt-1 font-display text-lg font-bold text-slate-900 tabular-nums">
                   {examConfig.mcQuestions.length} Soal
                 </dd>
-                <p className="text-xs text-slate-500">Bobot 70 poin</p>
+                <p className="text-xs text-slate-500 tabular-nums">
+                  Bobot {examConfig.mcTotalPoints} poin
+                </p>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Isian Singkat</dt>
+                <dt className="text-xs text-slate-500">
+                  {subject === 'inggris' ? 'Essay / Isian' : 'Isian Singkat'}
+                </dt>
                 <dd className="mt-1 font-display text-lg font-bold text-slate-900 tabular-nums">
                   {examConfig.essayQuestions.length} Soal
                 </dd>
-                <p className="text-xs text-slate-500">Bobot 30 poin</p>
+                <p className="text-xs text-slate-500 tabular-nums">
+                  Bobot {examConfig.essayTotalPoints} poin
+                </p>
               </div>
               <div>
                 <dt className="text-xs text-slate-500">Total Nilai</dt>
@@ -248,8 +302,23 @@ export function StartView({
                   Lihat jadwal ujian
                 </button>
               </div>
-              <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1.5">
-                {(['pai', 'pkn', 'indonesia', 'matematika'] as const).map((id) => {
+              <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1.5 sm:grid-cols-3">
+                {(
+                  [
+                    'pai',
+                    'pkn',
+                    'indonesia',
+                    'matematika',
+                    'ipa',
+                    'ips',
+                    'inggris',
+                    'binadiri',
+                    'jawa',
+                    'pjok',
+                    'senibudaya',
+                    'keterampilan',
+                  ] as const
+                ).map((id) => {
                   const cfg = SUBJECT_EXAMS[id];
                   const active = subject === id;
                   return (
@@ -257,17 +326,17 @@ export function StartView({
                       key={id}
                       type="button"
                       onClick={() => onChangeSubject(id)}
-                      className={`rounded-lg px-3 py-2 text-center transition-colors cursor-pointer ${
+                      className={`rounded-lg px-2.5 py-2 text-center transition-colors cursor-pointer ${
                         active
                           ? 'bg-white text-teal-800 shadow-xs'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
-                      <span className="block text-sm font-bold whitespace-nowrap">
+                      <span className="block text-xs sm:text-sm font-bold whitespace-nowrap">
                         {cfg.shortLabel}
                       </span>
                       {cfg.schedule && (
-                        <span className="block text-[11px] font-medium text-slate-500 whitespace-nowrap">
+                        <span className="block text-[10px] sm:text-[11px] font-medium text-slate-500 truncate">
                           {cfg.schedule}
                         </span>
                       )}
@@ -276,7 +345,7 @@ export function StartView({
                 })}
               </div>
               <p className="mt-2 text-xs text-slate-500 leading-relaxed">
-                Mapel Rabu–Jumat (IPA, IPS, B. Inggris, IPAS, PJOK, ProgSus, Seni Budaya, B. Jawa, Keterampilan) akan menyusul sesuai jadwal.
+                12 mapel tersedia sesuai jadwal ujian (termasuk PJOK, Seni Budaya, &amp; Keterampilan Menjahit). Mapel IPAS menyusul.
               </p>
             </div>
 

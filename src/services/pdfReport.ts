@@ -20,8 +20,10 @@ export interface PdfReportInput {
   completedAtText: string;
   mcRight: number;
   mcTotal: number;
+  mcPoints: number;
   essayRight: number;
   essayTotal: number;
+  essayPoints: number;
   finalScore: number;
   gradeLabel: string;
   items: PdfReportItem[];
@@ -154,7 +156,7 @@ export function downloadResultsPdf(data: PdfReportInput): void {
     ['Mode / Waktu', `${data.modeLabel} | ${data.completedAtText}`],
     [
       'Rincian Benar',
-      `PG: ${data.mcRight}/${data.mcTotal} (${data.mcRight * 2} poin) | Isian: ${data.essayRight}/${data.essayTotal} (${data.essayRight * 6} poin)`,
+      `PG: ${data.mcRight}/${data.mcTotal} (${data.mcPoints} poin) | Isian: ${data.essayRight}/${data.essayTotal} (${data.essayPoints} poin)`,
     ],
   ];
 
