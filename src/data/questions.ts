@@ -664,6 +664,66 @@ export const GENERATED_IMAGES: Partial<Record<VisualKey, { src: string; alt: str
     alt: 'Ilustrasi selang air berwarna hijau tergulung rapi dengan percikan air jernih',
     caption: 'Selang air — benda untuk mengalirkan air',
   },
+  bi_bawang: {
+    src: '/src/assets/images/bi_bawang_dapur_1796692997282.jpg',
+    alt: 'Ilustrasi bawang merah dan bawang putih tersusun rapi di atas talenan kayu',
+    caption: 'Bawang — bumbu dapur yang mudah dikenali',
+  },
+  bi_apotek_obat: {
+    src: '/src/assets/images/bi_apotek_obat_1796692996692.jpg',
+    alt: 'Ilustrasi botol obat, tablet, dan kotak P3K berlogo palang hijau di apotek',
+    caption: 'Obat yang dibeli di apotek saat sakit',
+  },
+  bi_rini_sakit: {
+    src: '/src/assets/images/bi_anak_sakit_1796693005494.jpg',
+    alt: 'Ilustrasi anak perempuan beristirahat di tempat tidur dengan kompres dahi ditemani ibu',
+    caption: 'Rini sedang sakit dan dirawat oleh ibu di rumah',
+  },
+  adzan_masjid: {
+    src: '/src/assets/images/pai_adzan_masjid_1796693036848.jpg',
+    alt: 'Ilustrasi menara masjid mengumandangkan adzan sementara anak Muslim mendengarkan dengan tenang',
+    caption: 'Saat adzan terdengar, kita diam dan mendengarkan',
+  },
+  guru: {
+    src: '/src/assets/images/pkn_profesi_guru_1796693000511.jpg',
+    alt: 'Ilustrasi ibu guru tersenyum mengenakan batik menunjuk papan tulis di ruang kelas',
+    caption: 'Profesi Guru mengajar siswa di sekolah',
+  },
+  nelayan: {
+    src: '/src/assets/images/pkn_profesi_nelayan_1796693002696.jpg',
+    alt: 'Ilustrasi nelayan memakai caping memegang jaring di atas perahu kayu di laut biru',
+    caption: 'Profesi Nelayan mencari ikan di laut',
+  },
+  suku_indonesia: {
+    src: '/src/assets/images/pkn_suku_indonesia_1796693357639.jpg',
+    alt: 'Ilustrasi tiga anak Indonesia berpakaian adat Jawa, Bali, dan Papua bergandengan tangan dengan rukun',
+    caption: 'Keberagaman suku bangsa di Indonesia yang saling menghargai',
+  },
+  buang_sampah_tegur: {
+    src: '/src/assets/images/pkn_buang_sampah_tegur_1796693360118.jpg',
+    alt: 'Ilustrasi siswa mengingatkan temannya dengan sopan untuk membuang sampah ke tempat sampah hijau',
+    caption: 'Mengingatkan dengan sopan agar membuang sampah pada tempatnya',
+  },
+  tenang_ibadah: {
+    src: '/src/assets/images/pkn_tenang_ibadah_1796693356817.jpg',
+    alt: 'Ilustrasi anak berdiri tenang menghormati orang yang sedang beribadah di dalam ruangan',
+    caption: 'Menghormati dan menjaga ketenangan saat orang lain beribadah',
+  },
+  bi_telinga_radio: {
+    src: '/src/assets/images/bi_mendengar_radio_1796693411949.jpg',
+    alt: 'Ilustrasi anak mendengarkan suara musik dari radio dengan telinga di meja belajar',
+    caption: 'Mendengarkan radio menggunakan telinga',
+  },
+  bi_bermain_luang: {
+    src: '/src/assets/images/bi_bermain_luang_1796693355818.jpg',
+    alt: 'Ilustrasi tiga anak bermain tali dan bola dengan gembira di taman saat waktu luang',
+    caption: 'Mengisi waktu luang dengan bermain bersama teman',
+  },
+  bi_daun_hijau: {
+    src: '/src/assets/images/bi_daun_hijau_1796693355142.jpg',
+    alt: 'Ilustrasi ranting berisi daun berwarna hijau cerah',
+    caption: 'Warna daun pada tanaman adalah hijau',
+  },
 };
 
 export const PKN_MC_QUESTIONS: MCQuestion[] = [
