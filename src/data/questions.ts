@@ -574,6 +574,96 @@ export const GENERATED_IMAGES: Partial<Record<VisualKey, { src: string; alt: str
     alt: 'Ilustrasi bangunan Vihara tempat ibadah umat Buddha dengan atap berundak merah dan emas',
     caption: 'Vihara — tempat ibadah umat agama Buddha',
   },
+  quran: {
+    src: '/src/assets/images/pai_alquran_rehal_1796690407563.jpg',
+    alt: "Ilustrasi kitab suci Al-Qur'an terbuka di atas rehal kayu di sudut masjid yang tenang",
+    caption: "Al-Qur'an — kitab suci umat Islam",
+  },
+  songkok: {
+    src: '/src/assets/images/pai_songkok_peci_1796690409518.jpg',
+    alt: 'Ilustrasi songkok atau peci hitam rapi di atas meja kayu',
+    caption: 'Songkok — perlengkapan sholat untuk pria',
+  },
+  sajadah: {
+    src: '/src/assets/images/pai_sajadah_sholat_1796690412796.jpg',
+    alt: 'Ilustrasi sajadah hijau bermotif kubah terbentang rapi di lantai kayu untuk sholat',
+    caption: 'Sajadah — alas untuk melaksanakan sholat',
+  },
+  kerja_bakti: {
+    src: '/src/assets/images/pkn_kerja_bakti_1796690411998.jpg',
+    alt: 'Ilustrasi warga dan anak-anak bekerja bakti membersihkan jalan dan menanam pohon bersama',
+    caption: 'Gotong royong dan kerja bakti membersihkan lingkungan',
+  },
+  helm_berkendara: {
+    src: '/src/assets/images/pkn_helm_berkendara_1796690413577.jpg',
+    alt: 'Ilustrasi ayah dan anak memakai helm keselamatan dengan benar saat berkendara sepeda motor',
+    caption: 'Memakai helm demi keselamatan saat berkendara',
+  },
+  hutan_banjir: {
+    src: '/src/assets/images/pkn_hutan_banjir_1796690410881.jpg',
+    alt: 'Ilustrasi bukit gundul akibat penebangan pohon yang menyebabkan aliran banjir ke permukiman',
+    caption: 'Menebang hutan sembarangan dapat menyebabkan banjir',
+  },
+  masjid: {
+    src: '/src/assets/images/pai_masjid_ibadah_1796690841106.jpg',
+    alt: 'Ilustrasi bangunan masjid berkubah hijau dan bulan sabit di langit biru cerah',
+    caption: 'Masjid — tempat ibadah umat Islam',
+  },
+  tolong_teman: {
+    src: '/src/assets/images/pkn_tolong_teman_1796690842568.jpg',
+    alt: 'Ilustrasi siswa menolong temannya yang terjatuh di halaman sekolah dengan ramah',
+    caption: 'Menolong teman yang terjatuh di sekolah',
+  },
+  olahraga_pagi: {
+    src: '/src/assets/images/pkn_olahraga_pagi_1796690843138.jpg',
+    alt: 'Ilustrasi dua anak berolahraga lari pagi dengan ceria di bawah matahari pagi',
+    caption: 'Olahraga di pagi hari agar badan sehat dan bugar',
+  },
+  mukena: {
+    src: '/src/assets/images/pai_mukena_sholat_1796690842080.jpg',
+    alt: 'Ilustrasi mukena putih bersih tergantung rapi sebagai perlengkapan sholat wanita',
+    caption: 'Mukena — alat sholat untuk wanita',
+  },
+  bi_sabun: {
+    src: '/src/assets/images/bi_sabun_mandi_1796690891071.jpg',
+    alt: 'Ilustrasi sabun mandi berwarna biru di atas wadah putih dengan gelembung busa bersih',
+    caption: 'Sabun mandi untuk membersihkan badan saat mandi',
+  },
+  bi_handuk: {
+    src: '/src/assets/images/bi_handuk_mandi_1796690844631.jpg',
+    alt: 'Ilustrasi handuk mandi lembut terlipat rapi di atas rak kayu bersih',
+    caption: 'Handuk untuk mengeringkan badan setelah mandi',
+  },
+  bi_sampo: {
+    src: '/src/assets/images/bi_sampo_rambut_1796692345356.jpg',
+    alt: 'Ilustrasi botol sampo berwarna cerah dengan gelembung busa lembut untuk keramas',
+    caption: 'Sampo — perlengkapan untuk keramas membersihkan rambut',
+  },
+  hormat_orangtua: {
+    src: '/src/assets/images/pai_hormat_orangtua_1796692346514.jpg',
+    alt: 'Ilustrasi anak tersenyum memberi salam hormat dan salim kepada kedua orang tua di rumah',
+    caption: 'Menghormati dan menyayangi kedua orang tua',
+  },
+  natal_pohon: {
+    src: '/src/assets/images/pkn_pohon_natal_1796692346852.jpg',
+    alt: 'Ilustrasi pohon Natal hijau berhias bintang emas dan kotak kado di bawahnya',
+    caption: 'Hari Raya Natal — hari besar umat beragama Kristen',
+  },
+  doa_makan: {
+    src: '/src/assets/images/pai_doa_sebelum_makan_1796692353550.jpg',
+    alt: 'Ilustrasi anak menengadahkan tangan berdoa sebelum makan di meja makan',
+    caption: 'Membaca doa sebelum makan',
+  },
+  ramadhan_hilal: {
+    src: '/src/assets/images/pai_ramadhan_hilal_1796692347010.jpg',
+    alt: 'Ilustrasi bulan sabit keemasan dan lentera di malam hari menyambut bulan Ramadhan',
+    caption: 'Bulan Ramadhan — bulan puasa umat Islam',
+  },
+  bi_selang_air: {
+    src: '/src/assets/images/bi_selang_air_taman_1796692346632.jpg',
+    alt: 'Ilustrasi selang air berwarna hijau tergulung rapi dengan percikan air jernih',
+    caption: 'Selang air — benda untuk mengalirkan air',
+  },
 };
 
 export const PKN_MC_QUESTIONS: MCQuestion[] = [

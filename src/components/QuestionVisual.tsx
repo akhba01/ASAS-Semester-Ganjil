@@ -1121,7 +1121,7 @@ export function QuestionVisual({
   customImageDataUrl,
   compact = false,
 }: QuestionVisualProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [customFailedFor, setCustomFailedFor] = useState<string | null>(null);
 
   const isSafeCustomSrc =
@@ -1169,7 +1169,7 @@ export function QuestionVisual({
   if (!visual) return null;
 
   const generated = GENERATED_IMAGES[visual];
-  if (generated && !imgFailed) {
+  if (generated && failedSrc !== generated.src) {
     return (
       <figure className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
         <div className={`flex items-center justify-center bg-white ${compact ? 'p-2' : 'p-3'}`}>
@@ -1177,7 +1177,7 @@ export function QuestionVisual({
             src={generated.src}
             alt={generated.alt}
             referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
+            onError={() => setFailedSrc(generated.src)}
             className={`${
               compact ? 'max-h-40' : 'max-h-64 sm:max-h-72'
             } w-full max-w-md rounded-lg object-cover`}
@@ -1204,16 +1204,16 @@ export function QuestionVisual({
 }
 
 export function OptionThumbnail({ visual }: { visual: VisualKey }) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const generated = GENERATED_IMAGES[visual];
 
-  if (generated && !imgFailed) {
+  if (generated && failedSrc !== generated.src) {
     return (
       <img
         src={generated.src}
         alt={generated.alt}
         referrerPolicy="no-referrer"
-        onError={() => setImgFailed(true)}
+        onError={() => setFailedSrc(generated.src)}
         className="h-28 w-full rounded-lg object-cover border border-slate-200"
       />
     );
