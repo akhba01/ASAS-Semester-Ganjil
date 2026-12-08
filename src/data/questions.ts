@@ -724,6 +724,151 @@ export const GENERATED_IMAGES: Partial<Record<VisualKey, { src: string; alt: str
     alt: 'Ilustrasi ranting berisi daun berwarna hijau cerah',
     caption: 'Warna daun pada tanaman adalah hijau',
   },
+  berkata_jujur: {
+    src: '/src/assets/images/pai_berkata_jujur_1796693666670.jpg',
+    alt: 'Ilustrasi anak jujur mengembalikan dompet yang terjatuh kepada temannya',
+    caption: 'Berkata dan bersikap jujur mengembalikan barang yang ditemukan',
+  },
+  ucap_salam: {
+    src: '/src/assets/images/pkn_ucap_salam_1796693664997.jpg',
+    alt: 'Ilustrasi dua anak berbeda agama saling bersalaman dan tersenyum ramah',
+    caption: 'Menyayangi dan menghormati teman meskipun berbeda agama',
+  },
+  salam_assalamualaikum: {
+    src: '/src/assets/images/pai_salam_sopan_1796693666394.jpg',
+    alt: 'Ilustrasi siswa mengucapkan salam dengan sopan kepada ibu guru di gerbang sekolah',
+    caption: 'Mengucapkan salam dengan sopan saat bertemu guru atau teman',
+  },
+  bi_radio_tari: {
+    src: '/src/assets/images/bi_radio_musik_1796693666756.jpg',
+    alt: 'Ilustrasi radio portabel yang memutar musik dengan not nada untuk mengiringi tari',
+    caption: 'Radio digunakan untuk memutar musik pengiring tari',
+  },
+  bi_gambar_bapak: {
+    src: '/src/assets/images/bi_gambar_bapak_1796693666461.jpg',
+    alt: 'Ilustrasi potret seorang bapak yang ramah memakai baju batik rapi',
+    caption: 'Gambar seorang bapak',
+  },
+  belasungkawa: {
+    src: '/src/assets/images/pkn_turut_berduka_1796693666351.jpg',
+    alt: 'Ilustrasi anak menghibur tetangga yang sedang berduka sambil membawa bunga putih',
+    caption: 'Mengucapkan turut berduka cita dan menghibur saat tetangga tertimpa musibah',
+  },
+  lampu_merah: {
+    src: '/src/assets/images/pkn_lampu_merah_1796693940935.jpg',
+    alt: 'Ilustrasi lampu lalu lintas menyala merah dengan siswa sekolah berhenti tertib di trotoar',
+    caption: 'Saat lampu lalu lintas berwarna merah kita harus berhenti',
+  },
+  pulau_jawa: {
+    src: '/src/assets/images/pkn_pulau_jawa_1796693941537.jpg',
+    alt: 'Ilustrasi peta Pulau Jawa dengan gunung hijau, pepohonan, dan laut biru',
+    caption: 'Suku Jawa berada di Pulau Jawa',
+  },
+  alam_ciptaan: {
+    src: '/src/assets/images/pai_alam_ciptaan_1796693943135.jpg',
+    alt: 'Ilustrasi pemandangan alam indah berupa langit biru, matahari, gunung, pohon, bunga, dan sungai',
+    caption: 'Langit, bumi, dan seluruh alam semesta adalah ciptaan Allah SWT',
+  },
+  waktu_sholat: {
+    src: '/src/assets/images/pai_waktu_sholat_1796693941451.jpg',
+    alt: 'Ilustrasi masjid berkubah hijau bersama jam dinding serta simbol siang dan malam',
+    caption: 'Shalat wajib dilakukan sebanyak 5 waktu dalam sehari semalam',
+  },
+  bi_pakai_baju: {
+    src: '/src/assets/images/bi_pakai_baju_1796693946107.jpg',
+    alt: 'Ilustrasi anak laki-laki tersenyum memakai baju kemeja bersih setelah mandi di kamar',
+    caption: 'Setelah mandi, kita memakai baju yang bersih',
+  },
+  bi_mata: {
+    src: '/src/assets/images/bi_bagian_mata_1796693943530.jpg',
+    alt: 'Ilustrasi siswi tersenyum ramah sambil menunjuk ke arah mata',
+    caption: 'Mata digunakan untuk melihat',
+  },
+  lampu_hijau: {
+    src: '/src/assets/images/pkn_lampu_hijau_1796694210266.jpg',
+    alt: 'Ilustrasi lampu lalu lintas menyala hijau dengan mobil berjalan lancar di persimpangan',
+    caption: 'Saat lampu lalu lintas berwarna hijau kita boleh jalan',
+  },
+  hati_hati_jalan: {
+    src: '/src/assets/images/pkn_hati_hati_jalan_1796694210732.jpg',
+    alt: 'Ilustrasi anak bersepeda memakai helm berhati-hati melewati jalan dengan rambu peringatan',
+    caption: 'Selalu berhati-hati saat berkendara agar terhindar dari kecelakaan',
+  },
+  rukun_islam_lima: {
+    src: '/src/assets/images/pai_rukun_islam_lima_1796694209967.jpg',
+    alt: 'Ilustrasi lima pilar Rukun Islam di depan masjid dengan pilar kedua bercahaya emas',
+    caption: 'Rukun Islam ada lima perkara, yang kedua adalah shalat',
+  },
+  cahaya_nabi: {
+    src: '/src/assets/images/pai_cahaya_nabi_1796694210825.jpg',
+    alt: 'Ilustrasi lentera emas bercahaya di atas siluet masjid dan langit berbintang sebagai simbol keteladanan Rasul',
+    caption: 'Nabi Muhammad SAW adalah nabi dan rasul terakhir utusan Allah SWT',
+  },
+  bi_kaki: {
+    src: '/src/assets/images/bi_bagian_kaki_1796694211624.jpg',
+    alt: 'Ilustrasi siswa berseragam sekolah berjalan ceria menggunakan kaki di jalan taman',
+    caption: 'Kaki digunakan untuk berjalan',
+  },
+  bi_mulut: {
+    src: '/src/assets/images/bi_bagian_mulut_1796694212386.jpg',
+    alt: 'Ilustrasi siswa tersenyum sambil berbicara menggunakan mulut dengan garis suara lembut',
+    caption: 'Mulut digunakan untuk berbicara dengan sopan',
+  },
+  bi_hidung: {
+    src: '/src/assets/images/bi_bagian_hidung_1796694447450.jpg',
+    alt: 'Ilustrasi anak tersenyum mencium harum bunga menggunakan hidung',
+    caption: 'Hidung digunakan untuk mencium bau',
+  },
+  opt_tanam_pohon: {
+    src: '/src/assets/images/pkn_tanam_pohon_1796694448247.jpg',
+    alt: 'Ilustrasi dua siswa berseragam sekolah menanam dan menyiram bibit pohon di taman',
+    caption: 'Menjaga kelestarian alam dengan menanam pohon',
+  },
+  bi_warna_kuning: {
+    src: '/src/assets/images/bi_warna_kuning_1796694448560.jpg',
+    alt: 'Ilustrasi percikan cat, krayon, dan ember cat berwarna kuning cerah',
+    caption: 'Contoh benda dengan warna kuning',
+  },
+  bi_tebalkan_buku: {
+    src: '/src/assets/images/bi_tebalkan_buku_1796694448621.jpg',
+    alt: 'Ilustrasi buku tulis terbuka dengan pensil kayu di samping tumpukan buku di meja belajar',
+    caption: 'Ayo tebalkan dan salin kata buku dengan rapi',
+  },
+  bi_jiplak_mata: {
+    src: '/src/assets/images/bi_jiplak_mata_1796694448430.jpg',
+    alt: 'Ilustrasi tangan anak memegang pensil menjiplak gambar mata di atas kertas putih',
+    caption: 'Ayo jiplak dan salin kata mata dengan rapi',
+  },
+  gudeg_jogja: {
+    src: '/src/assets/images/pkn_gudeg_jogja_1796694449608.jpg',
+    alt: 'Ilustrasi makanan tradisional Gudeg kendil khas Yogyakarta bersama nasi, telur, dan tahu di atas daun pisang',
+    caption: 'Gudeg adalah makanan khas dari Yogyakarta',
+  },
+  suku_sunda: {
+    src: '/src/assets/images/pkn_suku_sunda_1796694697566.jpg',
+    alt: 'Ilustrasi pasangan anak mengenakan pakaian adat Sunda Jawa Barat',
+    caption: 'Pakaian adat Suku Sunda dari Jawa Barat',
+  },
+  suku_bali: {
+    src: '/src/assets/images/pkn_suku_bali_1796694703013.jpg',
+    alt: 'Ilustrasi anak mengenakan pakaian adat Bali dengan udeng dan kebaya Bali',
+    caption: 'Pakaian adat Suku Bali',
+  },
+  suku_papua: {
+    src: '/src/assets/images/pkn_suku_papua_1796694698268.jpg',
+    alt: 'Ilustrasi anak mengenakan pakaian adat Papua dengan hiasan kepala bulu warna-warni',
+    caption: 'Pakaian adat Suku Papua',
+  },
+  bi_gambar_ibu: {
+    src: '/src/assets/images/bi_gambar_ibu_1796694699143.jpg',
+    alt: 'Ilustrasi potret seorang ibu yang tersenyum ramah mengenakan baju bunga pastel',
+    caption: 'Gambar seorang ibu',
+  },
+  bi_gambar_kakek: {
+    src: '/src/assets/images/bi_gambar_kakek_1796694698727.jpg',
+    alt: 'Ilustrasi potret seorang kakek berambut putih berkacamata memakai baju batik',
+    caption: 'Gambar seorang kakek',
+  },
 };
 
 export const PKN_MC_QUESTIONS: MCQuestion[] = [
