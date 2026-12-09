@@ -201,28 +201,32 @@ export default function App() {
 
     const connect = () => {
       if (closedByEffect) return;
-      const ws = new WebSocket(buildWsUrl({ role: 'student', clientId }));
-      studentWsRef.current = ws;
+      try {
+        const ws = new WebSocket(buildWsUrl({ role: 'student', clientId }));
+        studentWsRef.current = ws;
 
-      ws.onopen = () => {
-        attempt = 0;
-        latestSendProgressRef.current(ws);
-      };
+        ws.onopen = () => {
+          attempt = 0;
+          latestSendProgressRef.current(ws);
+        };
 
-      ws.onclose = () => {
-        if (studentWsRef.current === ws) {
-          studentWsRef.current = null;
-        }
-        if (!closedByEffect) {
-          const delay = Math.min(15000, 2000 * Math.pow(1.5, attempt));
-          attempt += 1;
-          reconnectTimer = window.setTimeout(connect, delay);
-        }
-      };
+        ws.onclose = () => {
+          if (studentWsRef.current === ws) {
+            studentWsRef.current = null;
+          }
+          if (!closedByEffect) {
+            const delay = Math.min(15000, 2000 * Math.pow(1.5, attempt));
+            attempt += 1;
+            reconnectTimer = window.setTimeout(connect, delay);
+          }
+        };
 
-      ws.onerror = () => {
-        // handled cleanly by onclose reconnect
-      };
+        ws.onerror = () => {
+          // handled cleanly by onclose reconnect
+        };
+      } catch {
+        // ignore WebSocket construction errors
+      }
     };
 
     connect();

@@ -80,74 +80,78 @@ export function TeacherLiveMonitor({ serverAvailable }: TeacherLiveMonitorProps)
 
     const connect = () => {
       if (closedByEffect) return;
-      const ws = new WebSocket(buildWsUrl({ role: 'teacher' }));
-      wsRef.current = ws;
+      try {
+        const ws = new WebSocket(buildWsUrl({ role: 'teacher' }));
+        wsRef.current = ws;
 
-      ws.onopen = () => {
-        attempt = 0;
-        setWsConnected(true);
-      };
+        ws.onopen = () => {
+          attempt = 0;
+          setWsConnected(true);
+        };
 
-      ws.onmessage = (event) => {
-        try {
-          const msg = JSON.parse(String(event.data)) as {
-            type?: string;
-            results?: ExamResultRecord[];
-            liveStudents?: LiveStudentProgress[];
-            result?: ExamResultRecord;
-            id?: string;
-          };
-          if (!msg || typeof msg !== 'object') return;
+        ws.onmessage = (event) => {
+          try {
+            const msg = JSON.parse(String(event.data)) as {
+              type?: string;
+              results?: ExamResultRecord[];
+              liveStudents?: LiveStudentProgress[];
+              result?: ExamResultRecord;
+              id?: string;
+            };
+            if (!msg || typeof msg !== 'object') return;
 
-          if (msg.type === 'init') {
-            if (Array.isArray(msg.results)) setResults(msg.results);
-            if (Array.isArray(msg.liveStudents)) setLiveStudents(msg.liveStudents);
-          } else if (msg.type === 'live:state') {
-            if (Array.isArray(msg.liveStudents)) setLiveStudents(msg.liveStudents);
-          } else if (msg.type === 'result:created' && msg.result) {
-            const incoming = msg.result;
-            setResults((prev) => {
-              if (prev.some((r) => r.id === incoming.id)) return prev;
-              return [incoming, ...prev];
-            });
-            if (Array.isArray(msg.liveStudents)) setLiveStudents(msg.liveStudents);
-          } else if (msg.type === 'result:updated' && msg.result) {
-            const updated = msg.result;
-            setResults((prev) =>
-              prev.map((r) => (r.id === updated.id ? updated : r))
-            );
-            setSelectedResult((prev) =>
-              prev && prev.id === updated.id ? updated : prev
-            );
-          } else if (msg.type === 'result:deleted' && msg.id) {
-            setResults((prev) => prev.filter((r) => r.id !== msg.id));
-            setSelectedResult((prev) =>
-              prev && prev.id === msg.id ? null : prev
-            );
-          } else if (msg.type === 'results:cleared') {
-            setResults([]);
-            setSelectedResult(null);
+            if (msg.type === 'init') {
+              if (Array.isArray(msg.results)) setResults(msg.results);
+              if (Array.isArray(msg.liveStudents)) setLiveStudents(msg.liveStudents);
+            } else if (msg.type === 'live:state') {
+              if (Array.isArray(msg.liveStudents)) setLiveStudents(msg.liveStudents);
+            } else if (msg.type === 'result:created' && msg.result) {
+              const incoming = msg.result;
+              setResults((prev) => {
+                if (prev.some((r) => r.id === incoming.id)) return prev;
+                return [incoming, ...prev];
+              });
+              if (Array.isArray(msg.liveStudents)) setLiveStudents(msg.liveStudents);
+            } else if (msg.type === 'result:updated' && msg.result) {
+              const updated = msg.result;
+              setResults((prev) =>
+                prev.map((r) => (r.id === updated.id ? updated : r))
+              );
+              setSelectedResult((prev) =>
+                prev && prev.id === updated.id ? updated : prev
+              );
+            } else if (msg.type === 'result:deleted' && msg.id) {
+              setResults((prev) => prev.filter((r) => r.id !== msg.id));
+              setSelectedResult((prev) =>
+                prev && prev.id === msg.id ? null : prev
+              );
+            } else if (msg.type === 'results:cleared') {
+              setResults([]);
+              setSelectedResult(null);
+            }
+          } catch {
+            // ignore malformed messages
           }
-        } catch {
-          // ignore malformed messages
-        }
-      };
+        };
 
-      ws.onclose = () => {
-        setWsConnected(false);
-        if (wsRef.current === ws) {
-          wsRef.current = null;
-        }
-        if (!closedByEffect) {
-          const delay = Math.min(15000, 2000 * Math.pow(1.5, attempt));
-          attempt += 1;
-          reconnectTimer = window.setTimeout(connect, delay);
-        }
-      };
+        ws.onclose = () => {
+          setWsConnected(false);
+          if (wsRef.current === ws) {
+            wsRef.current = null;
+          }
+          if (!closedByEffect) {
+            const delay = Math.min(15000, 2000 * Math.pow(1.5, attempt));
+            attempt += 1;
+            reconnectTimer = window.setTimeout(connect, delay);
+          }
+        };
 
-      ws.onerror = () => {
-        // handled via onclose
-      };
+        ws.onerror = () => {
+          // handled via onclose
+        };
+      } catch {
+        // ignore WebSocket construction errors
+      }
     };
 
     connect();

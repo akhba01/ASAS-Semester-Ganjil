@@ -15,7 +15,15 @@ import type {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT) || 3000;
+const portFlagIdx = process.argv.indexOf('--port');
+const cliPort =
+  portFlagIdx !== -1 && process.argv[portFlagIdx + 1]
+    ? Number(process.argv[portFlagIdx + 1])
+    : NaN;
+const PORT =
+  Number.isFinite(cliPort) && cliPort > 0
+    ? cliPort
+    : Number(process.env.PORT) || 3000;
 const DIST_DIR = path.join(__dirname, 'dist');
 const DIST_INDEX = path.join(DIST_DIR, 'index.html');
 
@@ -140,7 +148,25 @@ async function startServer(): Promise<void> {
   app.use(express.json({ limit: '5mb' }));
 
   const server = http.createServer(app);
-  const wss = new WebSocketServer({ server, path: '/ws' });
+  const wss = new WebSocketServer({ noServer: true });
+
+  server.on('upgrade', (req, socket, head) => {
+    try {
+      const reqUrl = new URL(
+        req.url ?? '/',
+        `http://${req.headers.host || 'localhost'}`
+      );
+      if (reqUrl.pathname === '/ws') {
+        wss.handleUpgrade(req, socket, head, (ws) => {
+          wss.emit('connection', ws, req);
+        });
+      } else {
+        socket.destroy();
+      }
+    } catch {
+      socket.destroy();
+    }
+  });
 
   wss.on('connection', (ws: WebSocket, req) => {
     const tracked = ws as TrackedSocket;
@@ -458,7 +484,7 @@ async function startServer(): Promise<void> {
   if (useViteMiddleware) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false },
       appType: 'spa',
     });
     app.use(vite.middlewares);
